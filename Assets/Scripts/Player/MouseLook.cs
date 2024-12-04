@@ -13,6 +13,7 @@ public class MouseLook : MonoBehaviour
     public LayerMask layersToRegister;
     void Start()
     {
+        mouseSensitivity = PlayerPrefs.GetFloat("Sensitivity");
         Cursor.lockState = CursorLockMode.Locked;
     }
 
