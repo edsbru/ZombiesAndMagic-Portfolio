@@ -41,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
     {
         isGrounded = Physics.Raycast(groundCheckTransform.position, Vector3.down, groundCheckDistance, floorMask);
         Debug.DrawRay(transform.position, Vector3.down * groundCheckDistance, isGrounded ? Color.green : Color.red);
-        Debug.Log("is grounded? " + isGrounded);
+        //Debug.Log("is grounded? " + isGrounded);
     }
 
     private void HandleMovement()

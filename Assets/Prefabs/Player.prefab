@@ -188,7 +188,6 @@ GameObject:
   - component: {fileID: 8232935697619737452}
   - component: {fileID: 7000237819860617472}
   - component: {fileID: 4615737745291690531}
-  - component: {fileID: 2507843663417553754}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -274,36 +273,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fb031a9cd4f72a4992e1d8dfd52b02e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clipMax: 30
-  automatic: 1
-  fireRate: 0.1
+  maxNumberBullets: 6
+  cooldownTime: 0.1
   reloadTime: 0.5
-  onFire:
-    m_PersistentCalls:
-      m_Calls: []
-  firePoint: {fileID: 0}
-  bullet: {fileID: 0}
-  positionRecover: 0
-  rotationRecover: 0
-  knockbackPosition: {x: 0, y: 0, z: 0}
-  knockbackRotation: {x: 0, y: 0, z: 0}
+  firePoints:
+  - {fileID: 3565334773415968226}
+  - {fileID: 3685467761893449311}
+  - {fileID: 7135031086127291188}
+  - {fileID: 7962402384278842206}
+  - {fileID: 855744707029983408}
+  - {fileID: 4096879263596491425}
+  bulletPrefab: {fileID: 5229228594069258807, guid: 4722ec2dc1bef7d4ab59afae025d1377, type: 3}
   pooledObjects: []
   objectToPool: {fileID: 0}
   amountToPool: 0
---- !u!114 &2507843663417553754
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7468222408420512961}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76202c3391b79a5449cce7c41ed29e22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _firePointTransform: {fileID: 0}
-  _realAimCenter: {fileID: 0}
 --- !u!1 &8077612709980581119
 GameObject:
   m_ObjectHideFlags: 0

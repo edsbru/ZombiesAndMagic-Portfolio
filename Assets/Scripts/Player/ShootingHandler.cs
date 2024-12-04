@@ -3,26 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+[DisallowMultipleComponent]
 public class ShootingHandler : MonoBehaviour
 {
     [Header("Weapon")]
-    public int clipMax = 30;
-    private int clipCurrent;
-    public bool automatic = true;
-    [Min(1f / 60f)]
-    public float fireRate = 0.1f;
-    public float reloadTime = 0.5f;
-    [Header("Firing")]
-    public UnityEvent onFire;
-    public Transform firePoint;
-    public GameObject bullet;
-    [Header("Animation")]
-    public float positionRecover;
-    public float rotationRecover;
-    public Vector3 knockbackPosition;
-    public Vector3 knockbackRotation;
-    Vector3 originalPosition;
-    Quaternion originalRotation;
+    public int maxNumberBullets = 6;
+    private int currentNumberBullets;
+    public float cooldownTime = 0.1f;
+    public float reloadTime = 1f;
+    [SerializeField] private List<Transform> firePoints;
+    public GameObject bulletPrefab;
+
     [Header("Object Pool")]
     //public static GenericGun SharedInstance;
     public List<GameObject> pooledObjects;
@@ -36,12 +27,10 @@ public class ShootingHandler : MonoBehaviour
     {
         //SharedInstance = this;
     }
+
     private void Start()
     {
-        originalPosition = transform.localPosition;
-        originalRotation = transform.localRotation;
-
-        clipCurrent = clipMax;
+        currentNumberBullets = maxNumberBullets;
 
         pooledObjects = new List<GameObject>();
         GameObject tmp;
@@ -55,29 +44,20 @@ public class ShootingHandler : MonoBehaviour
 
     void Update()
     {
-        transform.localPosition = Vector3.Lerp(transform.localPosition, originalPosition, positionRecover * Time.deltaTime);
-        transform.localRotation = Quaternion.Lerp(transform.localRotation, originalRotation, rotationRecover * Time.deltaTime);
+        if (CanFire())
+        {
+            if (Input.GetButtonDown("Fire1"))
+            {
+                Fire();
+            }
 
-        if (automatic)
-        {
-            if (Input.GetButton("Fire"))
+            if (Input.GetButtonDown("Fire2"))
             {
-                if (CanFire())
-                {
-                    Fire();
-                }
+                //todo: FIRE BURST
+                Fire();
             }
         }
-        else
-        {
-            if (Input.GetButtonDown("Fire"))
-            {
-                if (CanFire())
-                {
-                    Fire();
-                }
-            }
-        }
+
     }
 
     private bool CanFire()
@@ -87,14 +67,25 @@ public class ShootingHandler : MonoBehaviour
 
     public void Fire()
     {
-        Destroy(Instantiate(bullet, firePoint.position, firePoint.rotation), 10);
-        onFire.Invoke();
-        StartCoroutine(Knockback_Corutine());
+        int randomPoint = Random.Range(0, firePoints.Count - 1);
+        Transform firePointTransform = firePoints[randomPoint];
+
+        RaycastHit hitInfo;
+        Physics.Raycast(firePointTransform.position, firePointTransform.forward, out hitInfo, Mathf.Infinity);
+        Debug.DrawLine(firePointTransform.position, hitInfo.point);
+
+        Vector3 direction = hitInfo.point - firePointTransform.position;
+        direction.Normalize();
+
+        Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, direction);
+        GameObject bullet = Instantiate(bulletPrefab, firePointTransform.position, rotation);
+        Destroy(bullet, 10);
+
         StartCoroutine(WaitTimeBetweenBullets());
 
-        clipCurrent--;
+        currentNumberBullets--;
 
-        if (clipCurrent <= 0)
+        if (currentNumberBullets <= 0)
         {
             Reload();
         }
@@ -102,29 +93,24 @@ public class ShootingHandler : MonoBehaviour
 
     private void Reload()
     {
-        _isReloading = true;
         StartCoroutine(ReloadWaitTime());
-    }
-
-    IEnumerator Knockback_Corutine()
-    {
-        yield return null;
-        transform.localPosition -= new Vector3(Random.Range(-knockbackPosition.x, knockbackPosition.x), Random.Range(0, knockbackPosition.y), Random.Range(-knockbackPosition.z, -knockbackPosition.z * .5f));
-        transform.localEulerAngles -= new Vector3(Random.Range(knockbackRotation.x * 0.5f, knockbackRotation.x), Random.Range(-knockbackRotation.y, knockbackRotation.y), Random.Range(-knockbackRotation.z, knockbackRotation.z));
     }
 
     IEnumerator ReloadWaitTime()
     {
+        _isReloading = true;
+
         yield return new WaitForSeconds(reloadTime);
 
         _isReloading = false;
-        clipCurrent = clipMax;
+
+        currentNumberBullets = maxNumberBullets;
     }
 
     IEnumerator WaitTimeBetweenBullets()
     {
         _isFiring = true;
-        yield return new WaitForSeconds(fireRate);
+        yield return new WaitForSeconds(cooldownTime);
         _isFiring = false;
     }
 
