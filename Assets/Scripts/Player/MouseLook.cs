@@ -7,8 +7,10 @@ public class MouseLook : MonoBehaviour
     public Transform playerTransform;
     public float mouseSensitivity = 100f;
     private float xRot = 0f;
-    
 
+    [Header("Raycast")]
+    public RaycastHit camRaycastHit;
+    public LayerMask layersToRegister;
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -26,5 +28,6 @@ public class MouseLook : MonoBehaviour
 
         playerTransform.Rotate(Vector3.up * mouseX);
 
+        Physics.Raycast(transform.position, transform.forward, out camRaycastHit, Mathf.Infinity, layersToRegister);
     }
 }

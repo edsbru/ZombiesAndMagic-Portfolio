@@ -11,7 +11,7 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] private GameObject _bulletHolePrefab;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private LayerMask weakPointLayer;
-    [SerializeField] private const float bulletSpeed = 1f;
+    [SerializeField] private const float bulletSpeed = 10f;
 
     Vector3 lastFramePosition;
 
@@ -26,28 +26,29 @@ public class BulletHandler : MonoBehaviour
         transform.position += transform.forward * bulletSpeed * Time.fixedDeltaTime;
 
         Vector3 bulletDirection = transform.position - lastFramePosition;
-        /*RaycastHit hit;
+        RaycastHit hit;
         if (Physics.SphereCast(lastFramePosition, radius, bulletDirection, out hit, bulletDirection.magnitude, hitLayerMask))
         {
             OnBulletHit(hit);
-        }*/
+        }
 
         lastFramePosition = transform.position;
     }
 
     void OnBulletHit(RaycastHit hit)
     {
+        //Apply impulse on object with rigidbody
         if (hit.rigidbody)
         {
             hit.rigidbody.AddForceAtPosition(Vector3.forward * collisionForceMultiplier, this.transform.position);
         }
 
-        if(hit.rigidbody.gameObject.layer.Equals(enemyLayer))
+        if(hit.collider.gameObject.layer.Equals(enemyLayer))
         {
             //TODO: enemy hit
             Debug.Log("Enemy hit");
         }
-        else if (hit.rigidbody.gameObject.layer.Equals(weakPointLayer))
+        else if (hit.collider.gameObject.layer.Equals(weakPointLayer))
         {
             Debug.Log("Weak point hit");
         }

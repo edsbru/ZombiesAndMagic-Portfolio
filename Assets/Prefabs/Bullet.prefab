@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 263535463195924215}
   - component: {fileID: 8558600030666051295}
   - component: {fileID: 2196655206749727265}
-  - component: {fileID: 5350663090019813370}
   - component: {fileID: 6269208311332373212}
   m_Layer: 6
   m_Name: Bullet
@@ -85,27 +84,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &5350663090019813370
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5229228594069258807}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.08
-  m_Center: {x: 0, y: 0, z: 0.61}
 --- !u!114 &6269208311332373212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,10 +98,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitLayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 951
   collisionForceMultiplier: 2
   radius: 0.1
-  _bulletHolePrefab: {fileID: 0}
+  _bulletHolePrefab: {fileID: 802939741174777362, guid: d29587131594e3742800cc9ea05d9cd3, type: 3}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256

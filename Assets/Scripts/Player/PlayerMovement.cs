@@ -60,7 +60,6 @@ public class PlayerMovement : MonoBehaviour
             characterController.Move(movementVector * movementSpeed * Time.deltaTime);
         }
 
-
         //Calculamos la velocidad del personaje
         Vector3 motion = movementVector * movementSpeed * Time.deltaTime;
         //Aplicamos la velocidad
