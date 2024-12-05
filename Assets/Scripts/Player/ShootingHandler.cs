@@ -80,14 +80,6 @@ public class ShootingHandler : MonoBehaviour
             firePointTransform.LookAt(mouseLook.camRaycastHit.point);
         }
 
-        RaycastHit hitInfo;
-        Physics.Raycast(firePointTransform.position, firePointTransform.forward, out hitInfo, Mathf.Infinity);
-        Debug.DrawLine(firePointTransform.position, hitInfo.point, Color.red, 10f);
-
-        //Vector3 direction = hitInfo.point - firePointTransform.position;
-        //direction.Normalize();
-
-        //Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, direction);
         GameObject bullet = Instantiate(bulletPrefab, firePointTransform.position, firePointTransform.rotation);
         Destroy(bullet, 10);
 

@@ -14,9 +14,9 @@ public class MainMenu : MonoBehaviour
 
     private void Start() 
     {
-        PlayerPrefs.SetFloat("Sensitivity", 100);
-        PlayerPrefs.SetFloat("Volume", 75);
+        
     }
+
     private void Update()
     {
         sensitivityText.text = sensitivitySlider.value.ToString("0");

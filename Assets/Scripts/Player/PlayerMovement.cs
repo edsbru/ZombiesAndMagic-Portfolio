@@ -48,16 +48,16 @@ public class PlayerMovement : MonoBehaviour
     {
         horizontalMovement = Input.GetAxis("Horizontal"); // A, D 
         verticalMovement = Input.GetAxis("Vertical");// W, S
+
+
         isSprinting = Input.GetButton("Sprint");// Shift
         //Dirección a la que se mueve el personaje
         Vector3 movementVector = ((transform.right * horizontalMovement) + (transform.forward * verticalMovement)).normalized;
-        characterController.Move(movementVector * movementSpeed * Time.deltaTime);
         //Si pulsamos Shift
         if (isSprinting)
         {
             //multiplicamos la velocidad del personaje por sprintMovementMultiplier
             movementVector = movementVector * sprintMovementMultiplier;
-            characterController.Move(movementVector * movementSpeed * Time.deltaTime);
         }
 
         //Calculamos la velocidad del personaje

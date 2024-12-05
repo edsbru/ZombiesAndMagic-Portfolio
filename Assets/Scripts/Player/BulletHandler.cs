@@ -43,12 +43,12 @@ public class BulletHandler : MonoBehaviour
             hit.rigidbody.AddForceAtPosition(Vector3.forward * collisionForceMultiplier, this.transform.position);
         }
 
-        if(hit.collider.gameObject.layer.Equals(enemyLayer))
+        if(hit.collider.gameObject.layer == 8) //TODO: use enemyLayer
         {
             //TODO: enemy hit
             Debug.Log("Enemy hit");
         }
-        else if (hit.collider.gameObject.layer.Equals(weakPointLayer))
+        else if (hit.collider.gameObject.layer.Equals(9)) //TODO: use weakPointLayer
         {
             Debug.Log("Weak point hit");
         }
