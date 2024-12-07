@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8558600030666051295}
   - component: {fileID: 2196655206749727265}
   - component: {fileID: 6269208311332373212}
+  - component: {fileID: 2744359507072391303}
   m_Layer: 6
   m_Name: Bullet
   m_TagString: Untagged
@@ -108,3 +109,16 @@ MonoBehaviour:
   weakPointLayer:
     serializedVersion: 2
     m_Bits: 512
+--- !u!114 &2744359507072391303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5229228594069258807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c1100173a02a64db8e5106a86c74b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageAmount: 5

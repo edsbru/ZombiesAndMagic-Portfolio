@@ -108,6 +108,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 5378155261951020607}
   mouseSensitivity: 1000
+  layersToRegister:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &6644901421187746108
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,6 +191,7 @@ GameObject:
   - component: {fileID: 8232935697619737452}
   - component: {fileID: 7000237819860617472}
   - component: {fileID: 4615737745291690531}
+  - component: {fileID: 5733629110159117811}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -211,7 +215,7 @@ Transform:
   - {fileID: 8310025509008124002}
   - {fileID: 4100581789251887103}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8232935697619737452
 CharacterController:
@@ -284,9 +288,26 @@ MonoBehaviour:
   - {fileID: 855744707029983408}
   - {fileID: 4096879263596491425}
   bulletPrefab: {fileID: 5229228594069258807, guid: 4722ec2dc1bef7d4ab59afae025d1377, type: 3}
+  mouseLook: {fileID: 0}
   pooledObjects: []
   objectToPool: {fileID: 0}
   amountToPool: 0
+--- !u!114 &5733629110159117811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7468222408420512961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282ae66c0a6f24140872ba1eec4bed17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+  DeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8077612709980581119
 GameObject:
   m_ObjectHideFlags: 0

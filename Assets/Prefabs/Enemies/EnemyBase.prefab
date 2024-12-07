@@ -43,6 +43,8 @@ GameObject:
   - component: {fileID: 2087809362363130720}
   - component: {fileID: 2607094255465444642}
   - component: {fileID: 331259775386961587}
+  - component: {fileID: 7120489423591780401}
+  - component: {fileID: 6848915770423929198}
   m_Layer: 8
   m_Name: EnemyBase
   m_TagString: Untagged
@@ -97,6 +99,35 @@ CapsuleCollider:
   m_Height: 1.61
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &7120489423591780401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8566186061400336020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282ae66c0a6f24140872ba1eec4bed17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+  DeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &6848915770423929198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8566186061400336020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c1100173a02a64db8e5106a86c74b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageAmount: 5
 --- !u!1001 &3598157268668132048
 PrefabInstance:
   m_ObjectHideFlags: 0
