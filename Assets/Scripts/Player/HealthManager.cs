@@ -5,8 +5,8 @@ using UnityEngine.Events;
 
 public class HealthManager : MonoBehaviour
 {
-    private int currentHealth;
-    [SerializeField] private int maxHealth = 100;
+    public int currentHealth;
+    public int maxHealth = 100;
     public UnityEvent DeathEvent;
 
     private bool isDead = false;
