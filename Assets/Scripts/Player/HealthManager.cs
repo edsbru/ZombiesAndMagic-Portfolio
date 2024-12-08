@@ -29,7 +29,8 @@ public class HealthManager : MonoBehaviour
         {
             isDead = true;
             DeathEvent.Invoke();
-            Debug.Log("I'm dead");
+            //Debug.Log("I'm dead");
+            Destroy(gameObject);
         }
     }
 

@@ -1,23 +1,34 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HealthbarManager : MonoBehaviour
 {
-    HealthManager healthManager;
+    public HealthManager playerHealthManager;
     public Slider slider;
-    
-    public void SetUIHealthbar(int healthAmount)
+    public TextMeshProUGUI healthText;
+
+    private void Start()
     {
-        healthManager.currentHealth = healthAmount;
-        slider.value = healthAmount;
+        SetUIHealthbarMax(playerHealthManager.maxHealth);
     }
 
-    public void SetUIHealthbarMax(int maxHealthAmount) 
-    { 
-        healthManager.maxHealth = maxHealthAmount;
-        slider.maxValue = maxHealthAmount;
-        slider.value = maxHealthAmount;
+    private void Update()
+    {
+        SetUIHealthbar(playerHealthManager.currentHealth);
+    }
+
+    public void SetUIHealthbar(int currentHealth)
+    {
+        slider.value = currentHealth;
+        healthText.text = currentHealth.ToString();
+    }
+
+    public void SetUIHealthbarMax(int maxHealth) 
+    {
+        slider.maxValue = maxHealth;
+        SetUIHealthbar(maxHealth);
     }
 }

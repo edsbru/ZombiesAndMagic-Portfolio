@@ -3,16 +3,22 @@ using UnityEngine;
 
 public class DamageManager : MonoBehaviour
 {
+    //Ataques del player y de los zombies deberian tener este script
     [SerializeField] private int damageAmount = 5;
 
     public void TryApplyDamage(GameObject gameObject)
     {
         HealthManager healthManager = gameObject.GetComponent<HealthManager>();
-        if(healthManager == null)
+        if (healthManager == null)
         {
             return;
         }
 
+        ApplyDamage(healthManager);
+    }
+
+    public void ApplyDamage(HealthManager healthManager)
+    {
         healthManager.RemoveHealth(damageAmount);
     }
 }

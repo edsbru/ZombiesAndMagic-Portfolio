@@ -7,6 +7,7 @@ public class BulletHandler : MonoBehaviour
     public LayerMask hitLayerMask;
     public float collisionForceMultiplier = 2f;
     public float radius = .1f;
+    DamageManager damageManager;
 
     [SerializeField] private GameObject _bulletHolePrefab;
     [SerializeField] private LayerMask enemyLayer;
@@ -14,6 +15,11 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] private const float bulletSpeed = 10f;
 
     Vector3 lastFramePosition;
+
+    private void Awake()
+    {
+        damageManager = GetComponent<DamageManager>();
+    }
 
     void Start()
     {
@@ -43,14 +49,21 @@ public class BulletHandler : MonoBehaviour
             hit.rigidbody.AddForceAtPosition(Vector3.forward * collisionForceMultiplier, this.transform.position);
         }
 
-        if(hit.collider.gameObject.layer == 8) //TODO: use enemyLayer
+        GameObject gameObjectHit = hit.collider.gameObject;
+
+        if (gameObjectHit.layer == 8) //TODO: use enemyLayer
         {
-            //TODO: enemy hit
-            Debug.Log("Enemy hit");
+            //Debug.Log("Enemy hit");
+            ScoreManager.Instance.AddScore(25);
+
+            damageManager.TryApplyDamage(gameObjectHit);
         }
-        else if (hit.collider.gameObject.layer.Equals(9)) //TODO: use weakPointLayer
+        else if (gameObjectHit.layer.Equals(9)) //TODO: use weakPointLayer
         {
-            Debug.Log("Weak point hit");
+            //Debug.Log("Weak point hit");
+            ScoreManager.Instance.AddScore(100);
+            WeakPoint weakPoint = gameObjectHit.transform.parent.GetComponent<WeakPoint>();
+            damageManager.ApplyDamage(weakPoint.healthManager);
         }
         else
         {

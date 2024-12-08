@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7994946826902354252}
     m_Modifications:
+    - target: {fileID: 706757435001552737, guid: 9c77791c277c7c3449e6d5bc5c27a119, type: 3}
+      propertyPath: healthManager
+      value: 
+      objectReference: {fileID: 159023408478639102}
     - target: {fileID: 2523676279379464235, guid: 9c77791c277c7c3449e6d5bc5c27a119, type: 3}
       propertyPath: m_RootOrder
       value: -1
@@ -143,6 +147,17 @@ PrefabInstance:
       addedObject: {fileID: 7994946826902354254}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
+--- !u!114 &159023408478639102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4209745336867135043, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
+  m_PrefabInstance: {fileID: 4060263237193944509}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282ae66c0a6f24140872ba1eec4bed17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &8943192390188515503 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4919173234461248786, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
