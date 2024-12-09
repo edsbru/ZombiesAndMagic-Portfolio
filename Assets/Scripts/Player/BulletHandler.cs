@@ -12,7 +12,7 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] private GameObject _bulletHolePrefab;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private LayerMask weakPointLayer;
-    [SerializeField] private const float bulletSpeed = 10f;
+    [SerializeField] public float bulletSpeed = 10f;
 
     Vector3 lastFramePosition;
 

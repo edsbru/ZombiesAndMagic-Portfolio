@@ -14,7 +14,7 @@ public class MainMenu : MonoBehaviour
 
     private void Start() 
     {
-        
+        Time.timeScale = 1.0f;
     }
 
     private void Update()
@@ -25,7 +25,12 @@ public class MainMenu : MonoBehaviour
     //MenuButtons
     public void Play()
     {
-        SceneManager.LoadScene("Playground");
+        SceneManager.LoadScene(1);
+    }
+
+    public void BackToTitle()
+    {
+        SceneManager.LoadScene(0);
     }
 
     public void QuitGame()
