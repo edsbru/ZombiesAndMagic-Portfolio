@@ -5,7 +5,7 @@ using UnityEngine;
 public class MouseLook : MonoBehaviour
 {
     public Transform playerTransform;
-    public float mouseSensitivity = 100f;
+    public float mouseSensitivity = 300f;
     private float xRot = 0f;
 
     [Header("Raycast")]

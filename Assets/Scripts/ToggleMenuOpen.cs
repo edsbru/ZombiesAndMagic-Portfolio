@@ -52,7 +52,7 @@ public class ToggleMenuOpen : MonoBehaviour
             menu.ToggleMenu();
         }
     }
-    public void ClosePauseMenu(GameObject pauseMenu)//Cierra el menú de pausa y pone el timeScale normal
+    public void CloseMenuAndMoveTime(GameObject pauseMenu)//Cierra el menú de pausa y pone el timeScale normal
     {
         foreach (var menu in menuList)
         {

@@ -36,14 +36,7 @@ public class ShootingHandler : MonoBehaviour
             {
                 Fire();
             }
-
-            if (Input.GetButtonDown("Fire2"))
-            {
-                //todo: FIRE BURST
-                Fire();
-            }
         }
-
     }
 
     public void SetCurrentWeaponData(WeaponScriptableObject weaponData)
