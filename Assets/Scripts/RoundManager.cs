@@ -5,11 +5,11 @@ using UnityEngine;
 public class RoundManager : MonoBehaviour
 {
     [SerializeField] private List<Transform> spawnPoints;
-    [SerializeField] private float roundEndTimer = 60f;
+    //[SerializeField] private float roundEndTimer = 60f;
     [SerializeField] private float roundEnemyAdditionRatio= 1.5f;
     [SerializeField] private float spawnPositionOffset = 1f;
     [SerializeField] private int initialNumberEnemies = 5;
-    private int currentRound = 1;
+    //private int currentRound = 1;
 
     [SerializeField] private List<GameObject> enemyPrefabs;
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,9 +30,15 @@ public class HealthManager : MonoBehaviour
         {
             isDead = true;
             DeathEvent.Invoke();
+
+            OnDeath();
+
             //Debug.Log("I'm dead");
-            Destroy(gameObject);
         }
+    }
+
+    protected virtual void OnDeath()
+    {
     }
 
     public void AddHealth(int health)

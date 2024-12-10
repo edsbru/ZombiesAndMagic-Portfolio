@@ -7,33 +7,18 @@ using UnityEngine.Events;
 public class ShootingHandler : MonoBehaviour
 {
     [Header("Weapon")]
-    public int maxNumberBullets = 6;
-    private int currentNumberBullets;
-    public float cooldownTime = 0.1f;
-    public float reloadTime = 1f;
-    [SerializeField] private List<Transform> firePoints;
-    public GameObject bulletPrefab;
+    [SerializeField] private WeaponScriptableObject currentWeaponData;
+    [SerializeField] private Transform firePivotPoint;
     public MouseLook mouseLook;
 
     [Header("Object Pool")]
-    //public static GenericGun SharedInstance;
-    public List<GameObject> pooledObjects;
+    public List<GameObject> pooledObjects = new List<GameObject>();
     public GameObject objectToPool;
     public int amountToPool;
 
-    private bool _isReloading = false;
     private bool _isFiring = false;
-
-    private void Awake()
-    {
-        //SharedInstance = this;
-    }
-
     private void Start()
     {
-        currentNumberBullets = maxNumberBullets;
-
-        pooledObjects = new List<GameObject>();
         GameObject tmp;
         for (int i = 0; i < amountToPool; i++)
         {
@@ -61,58 +46,49 @@ public class ShootingHandler : MonoBehaviour
 
     }
 
+    public void SetCurrentWeaponData(WeaponScriptableObject weaponData)
+    {
+        this.currentWeaponData = weaponData;
+    }
+
     private bool CanFire()
     {
-        return !_isReloading && !_isFiring;
+        return !_isFiring;
     }
 
     public void Fire()
     {
-        int randomPoint = Random.Range(0, firePoints.Count);
-        Transform firePointTransform = firePoints[randomPoint];
-        //firePointTransform lookat hitpoint del raycast la camara
-        if(mouseLook.camRaycastHit.collider == null)
+        for(int i = 0; i < currentWeaponData.bulletsToSpawn; i++)
         {
-            firePointTransform.forward = mouseLook.transform.forward;
+            FireOneBullet();
+        }
+
+        StartCoroutine(WaitTimeBetweenBullets());
+    }
+
+    private void FireOneBullet()
+    {
+        if (mouseLook.camRaycastHit.collider == null)
+        {
+            firePivotPoint.forward = mouseLook.transform.forward;
         }
         else
         {
-            firePointTransform.LookAt(mouseLook.camRaycastHit.point);
+            float rad = currentWeaponData.shootingRadius;
+            float offsetX = Random.Range(-rad, rad);
+            float offsetY = Random.Range(-rad, rad);
+            Vector3 targetOffset = new Vector3(offsetX, offsetY, 0);
+            firePivotPoint.LookAt(mouseLook.camRaycastHit.point + targetOffset);
         }
 
-        GameObject bullet = Instantiate(bulletPrefab, firePointTransform.position, firePointTransform.rotation);
+        GameObject bullet = Instantiate(currentWeaponData.bulletPrefab, firePivotPoint.position, firePivotPoint.rotation);
         Destroy(bullet, 10);
-
-        StartCoroutine(WaitTimeBetweenBullets());
-
-        currentNumberBullets--;
-
-        if (currentNumberBullets <= 0)
-        {
-            Reload();
-        }
-    }
-
-    private void Reload()
-    {
-        StartCoroutine(ReloadWaitTime());
-    }
-
-    IEnumerator ReloadWaitTime()
-    {
-        _isReloading = true;
-
-        yield return new WaitForSeconds(reloadTime);
-
-        _isReloading = false;
-
-        currentNumberBullets = maxNumberBullets;
     }
 
     IEnumerator WaitTimeBetweenBullets()
     {
         _isFiring = true;
-        yield return new WaitForSeconds(cooldownTime);
+        yield return new WaitForSeconds(currentWeaponData.fireRate);
         _isFiring = false;
     }
 
