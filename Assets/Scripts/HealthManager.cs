@@ -8,7 +8,7 @@ public class HealthManager : MonoBehaviour
 {
     public int currentHealth;
     public int maxHealth = 100;
-    public UnityEvent DeathEvent;
+    public UnityEvent<HealthManager> OnDeathEvent;
 
     private bool isDead = false;
 
@@ -29,7 +29,7 @@ public class HealthManager : MonoBehaviour
         if (currentHealth <= 0)
         {
             isDead = true;
-            DeathEvent.Invoke();
+            OnDeathEvent.Invoke(this);
 
             OnDeath();
 
