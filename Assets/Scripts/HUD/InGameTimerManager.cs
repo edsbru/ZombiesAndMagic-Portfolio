@@ -7,6 +7,8 @@ public class InGameTimerManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI timerText;
     float totalNumberSeconds = 0;
+    private int timerSeconds;
+    private int timerMinutes;
 
 
     void Start()

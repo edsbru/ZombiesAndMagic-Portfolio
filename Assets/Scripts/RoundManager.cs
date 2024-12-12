@@ -74,8 +74,6 @@ public class RoundManager : MonoBehaviour
 
         if(currentRound == maxRound)
         {
-            //TODO: win screen
-            Debug.Log("Win!!");
             winScreenManager.OpenMenu();
             return;
         }

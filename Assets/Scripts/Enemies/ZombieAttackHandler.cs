@@ -5,12 +5,11 @@ using UnityEngine;
 public class ZombieAttackHandler : MonoBehaviour
 {
     [SerializeField] private DamageManager damageDealer;
-
     [SerializeField] private float attackRadius;
     [SerializeField] private List<Transform> attackPoints;
     [SerializeField] private LayerMask playerLayerMask;
     [SerializeField] private Animator animator;
-
+    
     public void Attack()
     {
         foreach (Transform attackPoint in attackPoints)
@@ -25,6 +24,5 @@ public class ZombieAttackHandler : MonoBehaviour
                 damageDealer.TryApplyDamage(collider.gameObject);
             }
         }
-        
     }
 }
