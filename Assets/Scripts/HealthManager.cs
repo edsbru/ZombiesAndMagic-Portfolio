@@ -39,6 +39,7 @@ public class HealthManager : MonoBehaviour
 
     protected virtual void OnDeath()
     {
+
     }
 
     public void AddHealth(int health)

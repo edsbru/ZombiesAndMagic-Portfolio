@@ -13,8 +13,10 @@ public class RoundManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI roundTextNumber;
     [SerializeField] private UpgradesMenuManager upgradesMenuManager;
     [SerializeField] private PlayerHealthManager playerHealthManager;
+    [SerializeField] private WinScreenManager winScreenManager;
+    
     private const int endOfRoundHealing = 25;
-    private int currentRound = 1;
+    [SerializeField] private int currentRound = 1;
     private int maxRound = 11;
 
     [SerializeField] private List<GameObject> enemyPrefabs;
@@ -74,6 +76,7 @@ public class RoundManager : MonoBehaviour
         {
             //TODO: win screen
             Debug.Log("Win!!");
+            winScreenManager.OpenMenu();
             return;
         }
 
