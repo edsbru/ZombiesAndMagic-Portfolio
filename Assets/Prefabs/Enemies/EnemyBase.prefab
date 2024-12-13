@@ -49,6 +49,7 @@ GameObject:
   - component: {fileID: 7135093358164403189}
   - component: {fileID: 3145643442825268973}
   - component: {fileID: 9083356622911146036}
+  - component: {fileID: -5021577085897082971}
   m_Layer: 8
   m_Name: EnemyBase
   m_TagString: Untagged
@@ -220,7 +221,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -228,6 +229,20 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-5021577085897082971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8566186061400336020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6883e83e477fad47ba0ae56694dc8ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRadius: 10
+  navMeshAgent: {fileID: 0}
 --- !u!1001 &3598157268668132048
 PrefabInstance:
   m_ObjectHideFlags: 0
