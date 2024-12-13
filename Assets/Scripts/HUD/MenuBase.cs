@@ -17,7 +17,7 @@ public class MenuBase : MonoBehaviour
         ToggleMenu();
     }
 
-    public void OpenMenu()
+    public virtual void OpenMenu()
     {
         Cursor.lockState = CursorLockMode.None;
         Time.timeScale = 0f;
@@ -25,7 +25,7 @@ public class MenuBase : MonoBehaviour
         isMenuOpen = true;
     }
 
-    public void CloseMenu()
+    public virtual void CloseMenu()
     {
         Cursor.lockState = CursorLockMode.Locked;
         panelObject.SetActive(false);

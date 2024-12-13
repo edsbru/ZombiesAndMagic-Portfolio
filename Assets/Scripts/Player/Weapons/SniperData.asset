@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SniperData
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 5229228594069258807, guid: 4722ec2dc1bef7d4ab59afae025d1377, type: 3}
-  fireRate: 1
+  fireRate: 0.1
   bulletsToSpawn: 1
   shootingRadius: 0

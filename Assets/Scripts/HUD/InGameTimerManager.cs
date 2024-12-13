@@ -7,26 +7,42 @@ public class InGameTimerManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI timerText;
     float totalNumberSeconds = 0;
-    private int timerSeconds;
-    private int timerMinutes;
-
-
+    
     void Start()
     {
-        SetTime(totalNumberSeconds);
+        SetTime();
     }
 
     void Update()
     {
         totalNumberSeconds += Time.deltaTime;
-        SetTime(totalNumberSeconds);
+        SetTime();
     }
 
-    private void SetTime(float numberSeconds)
+    private void SetTime()
     {
-        int numberInt = Mathf.CeilToInt(numberSeconds);
-        timerText.text = numberInt.ToString();
+        float minutes = totalNumberSeconds / 60;
+        int minutesInt = Mathf.FloorToInt(minutes);
+        string minutesString = minutesInt.ToString();
+
+        if (minutesInt < 10)
+        {
+            minutesString = "0" + minutesString;
+        }
+
+        float seconds = totalNumberSeconds % 60f;
+        int secondsInt = Mathf.CeilToInt(seconds);
+        string secondsString = secondsInt.ToString();
+
+        if (seconds < 10)
+        {
+            secondsString = "0" + secondsString;
+        }
+        else if(secondsInt >= 60)
+        {
+            secondsString = "0";
+        }
+
+        timerText.text = minutesString + ":" + secondsString;
     }
-
-
 }

@@ -53,6 +53,8 @@ public class BulletHandler : MonoBehaviour
 
         GameObject gameObjectHit = hit.collider.gameObject;
 
+        Debug.Log("Gameobject layer: " + gameObjectHit.layer);
+
         if (gameObjectHit.layer == 8) //TODO: use enemyLayer
         {
             //Debug.Log("Enemy hit");

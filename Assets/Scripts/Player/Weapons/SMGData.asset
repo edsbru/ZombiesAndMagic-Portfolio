@@ -16,3 +16,4 @@ MonoBehaviour:
   fireRate: 0.1
   bulletsToSpawn: 1
   shootingRadius: 0.7
+  isAutomatic: 1

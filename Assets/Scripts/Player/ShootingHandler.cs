@@ -10,31 +10,30 @@ public class ShootingHandler : MonoBehaviour
     [SerializeField] private WeaponScriptableObject currentWeaponData;
     [SerializeField] private Transform firePivotPoint;
     public MouseLook mouseLook;
+    private bool isFiring;
 
-    [Header("Object Pool")]
-    public List<GameObject> pooledObjects = new List<GameObject>();
-    public GameObject objectToPool;
-    public int amountToPool;
-
-    private bool _isFiring = false;
     private void Start()
     {
-        GameObject tmp;
-        for (int i = 0; i < amountToPool; i++)
-        {
-            tmp = Instantiate(objectToPool);
-            tmp.SetActive(false);
-            pooledObjects.Add(tmp);
-        }
     }
 
     void Update()
     {
         if (CanFire())
         {
-            if (Input.GetButtonDown("Fire1"))
+            if (currentWeaponData.isAutomatic == true)
             {
-                Fire();
+                if (Input.GetButton("Fire1"))
+                {
+                    Fire();
+                }
+            }
+
+            else
+            {
+                if (Input.GetButtonDown("Fire1"))
+                {
+                    Fire();
+                }
             }
         }
     }
@@ -46,7 +45,7 @@ public class ShootingHandler : MonoBehaviour
 
     private bool CanFire()
     {
-        return !_isFiring;
+        return !isFiring;
     }
 
     public void Fire()
@@ -80,20 +79,8 @@ public class ShootingHandler : MonoBehaviour
 
     IEnumerator WaitTimeBetweenBullets()
     {
-        _isFiring = true;
+        isFiring = true;
         yield return new WaitForSeconds(currentWeaponData.fireRate);
-        _isFiring = false;
-    }
-
-    public GameObject GetPooledObject()
-    {
-        for (int i = 0; i < amountToPool; i++)
-        {
-            if (!pooledObjects[i].activeInHierarchy)
-            {
-                return pooledObjects[i];
-            }
-        }
-        return null;
+        isFiring = false;
     }
 }

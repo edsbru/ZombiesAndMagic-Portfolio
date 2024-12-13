@@ -9,4 +9,5 @@ public class WeaponScriptableObject : ScriptableObject
     public float fireRate = 1f;
     public int bulletsToSpawn = 1;
     public float shootingRadius = 0f;
+    public bool isAutomatic = false;
 }
