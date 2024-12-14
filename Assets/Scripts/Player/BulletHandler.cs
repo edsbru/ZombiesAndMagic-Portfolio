@@ -53,17 +53,14 @@ public class BulletHandler : MonoBehaviour
 
         GameObject gameObjectHit = hit.collider.gameObject;
 
-        Debug.Log("Gameobject layer: " + gameObjectHit.layer);
+        //Debug.Log("Gameobject layer: " + gameObjectHit.layer);
 
         if (gameObjectHit.layer == 8) //TODO: use enemyLayer
         {
-            //Debug.Log("Enemy hit");
-
             damageManager.TryApplyDamage(gameObjectHit);
         }
         else if (gameObjectHit.layer.Equals(9)) //TODO: use weakPointLayer
         {
-            //Debug.Log("Weak point hit");
             WeakPoint weakPoint = gameObjectHit.transform.parent.GetComponent<WeakPoint>();
             damageManager.ApplyDamage(weakPoint.healthManager);
         }

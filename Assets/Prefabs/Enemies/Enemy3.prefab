@@ -98,6 +98,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 554284603204945692, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
+      propertyPath: damageAmount
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 3340613904465447142, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
       propertyPath: m_Name
       value: Enemy3
@@ -108,7 +112,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4919173234461248786, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
       propertyPath: m_RootOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4919173234461248786, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
       propertyPath: m_LocalPosition.x
@@ -154,6 +158,18 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 0.9
       objectReference: {fileID: 0}
+    - target: {fileID: 8294109308030591135, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
+      propertyPath: attackPoints.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8294109308030591135, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
+      propertyPath: attackPoints.Array.data[0]
+      value: 
+      objectReference: {fileID: 7994946826902354278}
+    - target: {fileID: 8294109308030591135, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
+      propertyPath: attackPoints.Array.data[1]
+      value: 
+      objectReference: {fileID: 7994946826902354242}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3612573200082080875, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
@@ -455,13 +471,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 66c6efcee53251246905d86071e18c8f, type: 2}
     - target: {fileID: 9500000, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'bip L Finger11'\n\tTransform 'bip Neck'\n\tTransform
-        'bip L Foot'\n\tTransform 'bip Spine1'\n\tTransform 'bip R UpperArm'\n\tTransform
-        'bip R Finger11'\n\tTransform 'bip R Hand'\n\tTransform 'bip Head'\n\tTransform
-        'bip L UpperArm'\n\tTransform 'bip L Calf'\n\tand more ...\n\tFrom animation
-        clip 'Take 001'\n\tFrom animation clip 'Take 001'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 13700000, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -478,6 +488,11 @@ PrefabInstance:
       addedObject: {fileID: 2574879783585945142}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
+--- !u!4 &7994946826902354242 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400050, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
+  m_PrefabInstance: {fileID: 7994946826901955568}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7994946826902354254 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400062, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
@@ -491,5 +506,10 @@ Transform:
 --- !u!4 &7994946826902354276 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400020, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
+  m_PrefabInstance: {fileID: 7994946826901955568}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7994946826902354278 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400022, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
   m_PrefabInstance: {fileID: 7994946826901955568}
   m_PrefabAsset: {fileID: 0}

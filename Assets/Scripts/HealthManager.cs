@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Events;
 
 public class HealthManager : MonoBehaviour
@@ -11,6 +12,8 @@ public class HealthManager : MonoBehaviour
     public UnityEvent<HealthManager> OnDeathEvent;
 
     private bool isDead = false;
+    private bool canTakeDamage = true;
+    private float timeBetweenDamage = 0.25f;
 
     void Start()
     {
@@ -23,18 +26,27 @@ public class HealthManager : MonoBehaviour
         {
             return;
         }
+        if (canTakeDamage) { 
+            currentHealth -= health;
+            StartCoroutine(WaitTimeBetweenDamage());
 
-        currentHealth -= health;
+            if (currentHealth <= 0)
+            {
+                isDead = true;
+                OnDeathEvent.Invoke(this);
 
-        if (currentHealth <= 0)
-        {
-            isDead = true;
-            OnDeathEvent.Invoke(this);
+                OnDeath();
 
-            OnDeath();
-
-            //Debug.Log("I'm dead");
+                //Debug.Log("I'm dead");
+            }
         }
+    }
+
+    IEnumerator WaitTimeBetweenDamage()
+    {
+        canTakeDamage = false;
+        yield return new WaitForSeconds(timeBetweenDamage);
+        canTakeDamage = true;
     }
 
     protected virtual void OnDeath()

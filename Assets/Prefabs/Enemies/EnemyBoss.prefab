@@ -80,7 +80,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2087809362363130720, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2087809362363130720, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: m_LocalScale.x
@@ -134,6 +134,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145643442825268973, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: attackRadius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3145643442825268973, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: attackPoints.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3145643442825268973, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: attackPoints.Array.data[0]
+      value: 
+      objectReference: {fileID: 6505378584848910836}
+    - target: {fileID: 3598157268654563696, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: cab84fef9c72ce34989a72bb22d5a553, type: 2}
     - target: {fileID: 6848915770423929198, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: damageAmount
       value: 50
@@ -154,8 +170,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyBoss
       objectReference: {fileID: 0}
+    - target: {fileID: 9083356622911146036, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: m_StoppingDistance
+      value: 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5266796092628141300, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3598157268668002412, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       insertIndex: -1
@@ -173,6 +194,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b050a6a2551a3da4faded82d2edd0269, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &6505378584848910836 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3598157268668002402, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+  m_PrefabInstance: {fileID: 7757599495711914390}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6505378584848910842 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3598157268668002412, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}

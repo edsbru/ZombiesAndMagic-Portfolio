@@ -7,19 +7,20 @@ using UnityEngine.Events;
 public class RoundManager : MonoBehaviour
 {
     [SerializeField] private List<Transform> spawnPoints;
-    [SerializeField] private float roundEnemyAdditionRatio= 1.05f;
+    [SerializeField] private float roundEnemyAdditionRatio = 1.05f;
     [SerializeField] private float spawnPositionOffset = 1f;
     [SerializeField] private int initialNumberEnemies = 5;
     [SerializeField] private TextMeshProUGUI roundTextNumber;
     [SerializeField] private UpgradesMenuManager upgradesMenuManager;
     [SerializeField] private PlayerHealthManager playerHealthManager;
     [SerializeField] private WinScreenManager winScreenManager;
-    
+
     private const int endOfRoundHealing = 25;
     [SerializeField] private int currentRound = 1;
     private int maxRound = 11;
 
     [SerializeField] private List<GameObject> enemyPrefabs;
+    [SerializeField] private GameObject bossPrefab;
 
     private List<HealthManager> currentAliveEnemies = new List<HealthManager>();
 
@@ -33,22 +34,39 @@ public class RoundManager : MonoBehaviour
 
     private void SpawnEnemies()
     {
-        for (int i = 0; i < currentNumberEnemies; i++)
+        if (currentRound == maxRound)
         {
             int randomSpawnPointIndex = Random.Range(0, spawnPoints.Count);
-            int randomEnemyIndex = Random.Range(0, enemyPrefabs.Count);
+            SpawnEnemy(bossPrefab, randomSpawnPointIndex);
 
-            Vector3 spawnPosition = spawnPoints[randomSpawnPointIndex].position;
-            float randomX, randomZ;
-            randomX = Random.Range(-spawnPositionOffset, spawnPositionOffset);
-            randomZ = Random.Range(-spawnPositionOffset, spawnPositionOffset);
-            spawnPosition += new Vector3(randomX, 0, randomZ);
-            GameObject enemy = Instantiate(enemyPrefabs[randomEnemyIndex], spawnPosition, Quaternion.identity);
-            HealthManager enemyHealthManager = enemy.GetComponent<HealthManager>();
-            currentAliveEnemies.Add(enemyHealthManager);
-            enemyHealthManager.OnDeathEvent.AddListener(OnEnemyDeath);
+        }
+        else
+        {
+            for (int i = 0; i < currentNumberEnemies; i++)
+            {
+                int randomSpawnPointIndex = Random.Range(0, spawnPoints.Count);
+                int randomEnemyIndex = Random.Range(0, enemyPrefabs.Count);
+
+                SpawnEnemy(enemyPrefabs[randomEnemyIndex], randomSpawnPointIndex);
+               
+            }
         }
     }
+
+    private void SpawnEnemy(GameObject enemy, int spawnerIndex)
+    {
+        Vector3 spawnPosition = spawnPoints[spawnerIndex].position;
+        float randomX, randomZ;
+        randomX = Random.Range(-spawnPositionOffset, spawnPositionOffset);
+        randomZ = Random.Range(-spawnPositionOffset, spawnPositionOffset);
+        spawnPosition += new Vector3(randomX, 0, randomZ);
+        GameObject enemyTMP = Instantiate(enemy, spawnPosition, Quaternion.identity);
+        HealthManager enemyHealthManager = enemyTMP.GetComponent<HealthManager>();
+        currentAliveEnemies.Add(enemyHealthManager);
+        enemyHealthManager.OnDeathEvent.AddListener(OnEnemyDeath);
+        enemyTMP.transform.parent = GameObject.Find("-- Enemies --").transform;
+    }
+
 
     private void TriggerNextRound()
     {

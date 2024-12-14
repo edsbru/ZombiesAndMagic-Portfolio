@@ -102,7 +102,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 951
   collisionForceMultiplier: 2
-  radius: 0.1
+  radius: 0.05
   _bulletHolePrefab: {fileID: 802939741174777362, guid: d29587131594e3742800cc9ea05d9cd3, type: 3}
   enemyLayer:
     serializedVersion: 2
@@ -110,7 +110,7 @@ MonoBehaviour:
   weakPointLayer:
     serializedVersion: 2
     m_Bits: 512
-  bulletSpeed: 100
+  bulletSpeed: 150
 --- !u!114 &2744359507072391303
 MonoBehaviour:
   m_ObjectHideFlags: 0

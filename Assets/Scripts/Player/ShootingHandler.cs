@@ -12,10 +12,6 @@ public class ShootingHandler : MonoBehaviour
     public MouseLook mouseLook;
     private bool isFiring;
 
-    private void Start()
-    {
-    }
-
     void Update()
     {
         if (CanFire())
@@ -40,7 +36,7 @@ public class ShootingHandler : MonoBehaviour
 
     public void SetCurrentWeaponData(WeaponScriptableObject weaponData)
     {
-        this.currentWeaponData = weaponData;
+        currentWeaponData = weaponData;
     }
 
     private bool CanFire()
