@@ -6,25 +6,32 @@ using UnityEngine.Events;
 
 public class RoundManager : MonoBehaviour
 {
-    [SerializeField] private List<Transform> spawnPoints;
-    [SerializeField] private float roundEnemyAdditionRatio = 1.05f;
-    [SerializeField] private float spawnPositionOffset = 1f;
+    [Header("Enemies Info")]
     [SerializeField] private int initialNumberEnemies = 5;
-    [SerializeField] private TextMeshProUGUI roundTextNumber;
+    [SerializeField] private int currentNumberEnemies = 5;
+    private List<HealthManager> currentAliveEnemies = new List<HealthManager>();
+
+    [Header("Spawn")]
+    [SerializeField] private float spawnPositionOffset = 1f;
+    [SerializeField] private List<Transform> spawnPoints;
+    [SerializeField] private float timeBetweenSpawns = 3f;
+    [SerializeField] private bool canSpawnEnemies = true;
+
+    [Header("Script References")]
     [SerializeField] private UpgradesMenuManager upgradesMenuManager;
     [SerializeField] private PlayerHealthManager playerHealthManager;
     [SerializeField] private WinScreenManager winScreenManager;
 
-    private const int endOfRoundHealing = 25;
+    [Header("Round Info")]
     [SerializeField] private int currentRound = 1;
-    private int maxRound = 11;
+    [SerializeField] private int maxRound = 11;
+    [SerializeField] private const int endOfRoundHealing = 25;
+    [SerializeField] private float roundEnemyAdditionRatio = 1.05f;
+    [SerializeField] private TextMeshProUGUI roundTextNumber;
 
+    [Header("Prefabs")]
     [SerializeField] private List<GameObject> enemyPrefabs;
     [SerializeField] private GameObject bossPrefab;
-
-    private List<HealthManager> currentAliveEnemies = new List<HealthManager>();
-
-    private int currentNumberEnemies = 5;
 
     void Start()
     {
@@ -38,8 +45,8 @@ public class RoundManager : MonoBehaviour
         {
             int randomSpawnPointIndex = Random.Range(0, spawnPoints.Count);
             SpawnEnemy(bossPrefab, randomSpawnPointIndex);
-
         }
+
         else
         {
             for (int i = 0; i < currentNumberEnemies; i++)
@@ -99,5 +106,12 @@ public class RoundManager : MonoBehaviour
         playerHealthManager.AddHealth(endOfRoundHealing);
         upgradesMenuManager.OpenMenu();
         upgradesMenuManager.OnClose.AddListener(TriggerNextRound);
+    }
+
+    IEnumerator WaitTimeBetweenEnemySpawn()
+    {
+        canSpawnEnemies = false;
+        yield return new WaitForSeconds(timeBetweenSpawns);
+        canSpawnEnemies= true;
     }
 }

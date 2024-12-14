@@ -6,7 +6,6 @@ using UnityEngine.AI;
 public class EnemyController : MonoBehaviour
 {
     public float attackRadius = 10f;
-    float timeBetweenAttacks = 1.5f;
     Transform target;
     private NavMeshAgent navMeshAgent;
     public Animator animator;
@@ -15,8 +14,8 @@ public class EnemyController : MonoBehaviour
 
     private void Awake()
     {
-        navMeshAgent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
+        navMeshAgent = GetComponent<NavMeshAgent>();
         zombieAttackHandler = GetComponent<ZombieAttackHandler>();
     }
 
@@ -36,38 +35,32 @@ public class EnemyController : MonoBehaviour
         }
 
         float speed = navMeshAgent.velocity.magnitude;
-        animator.SetFloat("Speed", speed);
-        
+        animator.SetFloat("Speed", speed); 
     }
 
 
-    public void ToggleAttackCheck() {
-
+    public void ToggleAttackCheck() 
+    {
         if (!attackCheck)
         {
             attackCheck = true;
         }
+
         else
         {
             attackCheck = false;
         }
-
-
     }
     public void ToggleMovementCheck()
     {
-
         if (!navMeshAgent.isStopped)
         {
             navMeshAgent.isStopped = true;
         }
+
         else
         {
             navMeshAgent.isStopped = false;
         }
-
-
     }
-
-
 }

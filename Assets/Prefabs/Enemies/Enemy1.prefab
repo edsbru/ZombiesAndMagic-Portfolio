@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -5021577085897082971, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 1348824359293838272}
     - target: {fileID: 2087809362363130720, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -61,3 +65,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+--- !u!95 &1348824359293838272 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6665464472568409609, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+  m_PrefabInstance: {fileID: 5636114216138526153}
+  m_PrefabAsset: {fileID: 0}
