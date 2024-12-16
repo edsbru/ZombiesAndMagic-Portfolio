@@ -35,8 +35,6 @@ public class HealthManager : MonoBehaviour
                 OnDeathEvent.Invoke(this);
 
                 OnDeath();
-
-                //Debug.Log("I'm dead");
             }
         }
     }

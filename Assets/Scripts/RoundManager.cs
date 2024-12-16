@@ -7,15 +7,15 @@ using UnityEngine.Events;
 public class RoundManager : MonoBehaviour
 {
     [Header("Enemies Info")]
-    [SerializeField] private int initialNumberEnemies = 5;
-    [SerializeField] private int currentNumberEnemies = 5;
+    [SerializeField] private int currentRoundTotalEnemies = 2;
+    [SerializeField] private int currentRoundSpawnedEnemies;
+    [SerializeField] private int maxEnemiesPerSpawn = 2;
     private List<HealthManager> currentAliveEnemies = new List<HealthManager>();
 
     [Header("Spawn")]
     [SerializeField] private float spawnPositionOffset = 1f;
     [SerializeField] private List<Transform> spawnPoints;
-    [SerializeField] private float timeBetweenSpawns = 3f;
-    [SerializeField] private bool canSpawnEnemies = true;
+    [SerializeField] private float timeBetweenSpawns = 1f;
 
     [Header("Script References")]
     [SerializeField] private UpgradesMenuManager upgradesMenuManager;
@@ -35,34 +35,27 @@ public class RoundManager : MonoBehaviour
 
     void Start()
     {
-        currentNumberEnemies = initialNumberEnemies;
-        SpawnEnemies();
+        StartSpawningEnemies();
     }
 
-    private void SpawnEnemies()
+    private void StartSpawningEnemies()
     {
+        currentRoundSpawnedEnemies = 0;
+
         if (currentRound == maxRound)
         {
             int randomSpawnPointIndex = Random.Range(0, spawnPoints.Count);
-            SpawnEnemy(bossPrefab, randomSpawnPointIndex);
+            SpawnEnemy(bossPrefab, spawnPoints[randomSpawnPointIndex]);
         }
-
         else
         {
-            for (int i = 0; i < currentNumberEnemies; i++)
-            {
-                int randomSpawnPointIndex = Random.Range(0, spawnPoints.Count);
-                int randomEnemyIndex = Random.Range(0, enemyPrefabs.Count);
-
-                SpawnEnemy(enemyPrefabs[randomEnemyIndex], randomSpawnPointIndex);
-               
-            }
+            StartCoroutine(SpawnNextEnemy());
         }
     }
 
-    private void SpawnEnemy(GameObject enemy, int spawnerIndex)
+    private void SpawnEnemy(GameObject enemy, Transform spawnTransform)
     {
-        Vector3 spawnPosition = spawnPoints[spawnerIndex].position;
+        Vector3 spawnPosition = spawnTransform.position;
         float randomX, randomZ;
         randomX = Random.Range(-spawnPositionOffset, spawnPositionOffset);
         randomZ = Random.Range(-spawnPositionOffset, spawnPositionOffset);
@@ -72,18 +65,20 @@ public class RoundManager : MonoBehaviour
         currentAliveEnemies.Add(enemyHealthManager);
         enemyHealthManager.OnDeathEvent.AddListener(OnEnemyDeath);
         enemyTMP.transform.parent = GameObject.Find("-- Enemies --").transform;
+
+        currentRoundSpawnedEnemies++;
     }
 
 
     private void TriggerNextRound()
     {
-        float numberEnemies = currentNumberEnemies * roundEnemyAdditionRatio;
-        currentNumberEnemies *= Mathf.FloorToInt(numberEnemies);
+        float nextRoundEnemiesAmount = currentRoundTotalEnemies * roundEnemyAdditionRatio;
+        currentRoundTotalEnemies = Mathf.CeilToInt(nextRoundEnemiesAmount);
 
         currentRound++;
         roundTextNumber.text = currentRound.ToString();
 
-        SpawnEnemies();
+        StartSpawningEnemies();
 
         upgradesMenuManager.OnClose.RemoveListener(TriggerNextRound);
     }
@@ -91,6 +86,11 @@ public class RoundManager : MonoBehaviour
     private void OnEnemyDeath(HealthManager deadHealthManager)
     {
         currentAliveEnemies.Remove(deadHealthManager);
+
+        if(currentRoundSpawnedEnemies != currentRoundTotalEnemies)
+        {
+            return;
+        }
 
         if(currentAliveEnemies.Count > 0)
         {
@@ -108,10 +108,22 @@ public class RoundManager : MonoBehaviour
         upgradesMenuManager.OnClose.AddListener(TriggerNextRound);
     }
 
-    IEnumerator WaitTimeBetweenEnemySpawn()
+    IEnumerator SpawnNextEnemy()
     {
-        canSpawnEnemies = false;
+        if(currentRoundSpawnedEnemies >= currentRoundTotalEnemies)
+        {
+            yield break;
+        }
+
+        int randomSpawnPointIndex = Random.Range(0, spawnPoints.Count);
+        Transform spawnPointTransform = spawnPoints[randomSpawnPointIndex];
+        for(int i = 0; i < maxEnemiesPerSpawn && currentRoundSpawnedEnemies < currentRoundTotalEnemies; i++)
+        {
+            int randomEnemyIndex = Random.Range(0, enemyPrefabs.Count);
+            SpawnEnemy(enemyPrefabs[randomEnemyIndex], spawnPointTransform);
+        }
+
         yield return new WaitForSeconds(timeBetweenSpawns);
-        canSpawnEnemies= true;
+        yield return SpawnNextEnemy();
     }
 }

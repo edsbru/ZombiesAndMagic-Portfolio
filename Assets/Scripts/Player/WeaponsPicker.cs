@@ -8,10 +8,12 @@ public class WeaponsPicker : MonoBehaviour
     [SerializeField] private string weapon1inputKey = "Weapon1";
     [SerializeField] private string weapon2inputKey = "Weapon2";
     [SerializeField] private string weapon3inputKey = "Weapon3";
+    [SerializeField] private string devWeaponinputKey = "DevWeapon";
 
     [SerializeField] private WeaponScriptableObject weapon1Data;
     [SerializeField] private WeaponScriptableObject weapon2Data;
     [SerializeField] private WeaponScriptableObject weapon3Data;
+    [SerializeField] private WeaponScriptableObject devWeaponData;
 
     [SerializeField] private Sprite reticleSprite1;
     [SerializeField] private Sprite reticleSprite2;
@@ -21,6 +23,7 @@ public class WeaponsPicker : MonoBehaviour
     [SerializeField] private GameObject sniperGameObject;
     [SerializeField] private GameObject shotgunGameObject;
     [SerializeField] private GameObject smgGameObject;
+    [SerializeField] private GameObject devWeaponGameObject;
 
     private ShootingHandler shootingHandler;
 
@@ -38,6 +41,8 @@ public class WeaponsPicker : MonoBehaviour
             sniperGameObject.SetActive(true);
             shotgunGameObject.SetActive(false);
             smgGameObject.SetActive(false);
+            devWeaponGameObject.SetActive(false);
+
         }
         else if (Input.GetButtonDown(weapon2inputKey))
         {
@@ -46,6 +51,8 @@ public class WeaponsPicker : MonoBehaviour
             sniperGameObject.SetActive(false);
             shotgunGameObject.SetActive(true);
             smgGameObject.SetActive(false);
+            devWeaponGameObject.SetActive(false);
+
         }
         else if (Input.GetButtonDown(weapon3inputKey))
         {
@@ -54,6 +61,18 @@ public class WeaponsPicker : MonoBehaviour
             sniperGameObject.SetActive(false);
             shotgunGameObject.SetActive(false);
             smgGameObject.SetActive(true);
+            devWeaponGameObject.SetActive(false);
+
+        }
+
+        else if (Input.GetButtonDown(devWeaponinputKey))
+        {
+            shootingHandler.SetCurrentWeaponData(devWeaponData);
+            reticleGameObject.GetComponent<Image>().sprite = reticleSprite1;
+            sniperGameObject.SetActive(false);
+            shotgunGameObject.SetActive(false);
+            smgGameObject.SetActive(false);
+            devWeaponGameObject.SetActive(true);
         }
     }
 }
