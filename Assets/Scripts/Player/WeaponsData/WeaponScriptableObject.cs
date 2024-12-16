@@ -10,4 +10,5 @@ public class WeaponScriptableObject : ScriptableObject
     public int bulletsToSpawn = 1;
     public float shootingRadius = 0f;
     public bool isAutomatic = false;
+    public AudioClip fireSound;
 }

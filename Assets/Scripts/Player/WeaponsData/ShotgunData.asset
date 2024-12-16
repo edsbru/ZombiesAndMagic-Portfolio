@@ -17,3 +17,4 @@ MonoBehaviour:
   bulletsToSpawn: 3
   shootingRadius: 1
   isAutomatic: 0
+  fireSound: {fileID: 8300000, guid: 38dff92d45a0ba84ba5a8ad12219ed75, type: 3}
