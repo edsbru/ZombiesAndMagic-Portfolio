@@ -20,5 +20,10 @@ public class OptionsMenu : MonoBehaviour
     public void SetSensitivity(float value)
     {
         PlayerPrefs.SetFloat("Sensitivity", value);
+        try
+        {
+            FindObjectOfType<MouseLook>().mouseSensitivity = value;
+        }
+        catch { }
     }
 }
