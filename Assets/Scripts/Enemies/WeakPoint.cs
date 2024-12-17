@@ -5,9 +5,4 @@ using UnityEngine;
 public class WeakPoint : MonoBehaviour
 {
     public HealthManager healthManager;
-
-    void Start()
-    {
-        
-    }
 }

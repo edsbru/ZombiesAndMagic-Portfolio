@@ -111,6 +111,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   bulletSpeed: 150
+  audioClip: {fileID: 8300000, guid: 30621c257036fbe439a87cf5edcfd484, type: 3}
 --- !u!114 &2744359507072391303
 MonoBehaviour:
   m_ObjectHideFlags: 0

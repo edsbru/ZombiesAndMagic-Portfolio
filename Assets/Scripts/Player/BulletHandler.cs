@@ -14,7 +14,7 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] private LayerMask weakPointLayer;
     [SerializeField] private float bulletSpeed = 10f;
 
-    private AudioSource audioSource;
+    [SerializeField] private AudioClip audioClip;
 
     Vector3 lastFramePosition;
 
@@ -27,6 +27,8 @@ public class BulletHandler : MonoBehaviour
     {
         lastFramePosition = transform.position;
         transform.parent = null;
+
+        SoundManager.instance.PlaySFX(audioClip, 0.2f);
     }
 
     private void FixedUpdate()
