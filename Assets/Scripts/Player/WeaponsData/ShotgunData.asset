@@ -15,6 +15,5 @@ MonoBehaviour:
   bulletPrefab: {fileID: 5229228594069258807, guid: e1558d5ec2da3174f9bffa9cde8a9019, type: 3}
   fireRate: 0.5
   bulletsToSpawn: 3
-  shootingRadius: 1
+  shootingRadius: 0.5
   isAutomatic: 0
-  fireSound: {fileID: 8300000, guid: 38dff92d45a0ba84ba5a8ad12219ed75, type: 3}

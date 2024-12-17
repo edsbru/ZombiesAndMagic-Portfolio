@@ -112,6 +112,7 @@ MonoBehaviour:
     m_Bits: 512
   bulletSpeed: 70
   audioClip: {fileID: 8300000, guid: c64d282ae4ada774c80084978032e68c, type: 3}
+  criticalHitClip: {fileID: 8300000, guid: 2e8ed8d346feb404996e2f7a820c2963, type: 3}
 --- !u!114 &2744359507072391303
 MonoBehaviour:
   m_ObjectHideFlags: 0

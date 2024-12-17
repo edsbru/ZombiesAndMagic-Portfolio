@@ -9,12 +9,15 @@ public class BulletHandler : MonoBehaviour
     public float radius = .1f;
     DamageManager damageManager;
 
-    [SerializeField] private GameObject _bulletHolePrefab;
+    [SerializeField] private GameObject bulletHolePrefab;
+    [SerializeField] private GameObject normalHitPrefab;
+    [SerializeField] private GameObject criticalHitPrefab;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private LayerMask weakPointLayer;
     [SerializeField] private float bulletSpeed = 10f;
 
     [SerializeField] private AudioClip audioClip;
+    [SerializeField] private AudioClip criticalHitClip;
 
     Vector3 lastFramePosition;
 
@@ -60,16 +63,23 @@ public class BulletHandler : MonoBehaviour
         if (gameObjectHit.layer == 8) //TODO: use enemyLayer
         {
             damageManager.TryApplyDamage(gameObjectHit);
+            Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);
+            GameObject bulletHole = Instantiate(normalHitPrefab, hit.point, rotation);
+            Destroy(bulletHole, 5f);
         }
         else if (gameObjectHit.layer.Equals(9)) //TODO: use weakPointLayer
         {
             WeakPoint weakPoint = gameObjectHit.transform.parent.GetComponent<WeakPoint>();
+            SoundManager.instance.PlaySFX(criticalHitClip, 0.2f);
             damageManager.ApplyDamage(weakPoint.healthManager);
+            Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);
+            GameObject bulletHole = Instantiate(criticalHitPrefab, hit.point, rotation);
+            Destroy(bulletHole, 5f);
         }
         else
         {
             Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);
-            GameObject bulletHole = Instantiate(_bulletHolePrefab, hit.point, rotation);
+            GameObject bulletHole = Instantiate(bulletHolePrefab, hit.point, rotation);
             Destroy(bulletHole, 5f);
         }
 
