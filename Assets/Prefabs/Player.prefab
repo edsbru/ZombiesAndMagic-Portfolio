@@ -260,7 +260,7 @@ Transform:
   - {fileID: 3094760752306870864}
   - {fileID: 4100581789251887103}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8232935697619737452
 CharacterController:
@@ -325,6 +325,7 @@ MonoBehaviour:
   currentWeaponData: {fileID: 11400000, guid: 8cc03b30d3c90764a893cc5d7333e088, type: 2}
   firePivotPoint: {fileID: 677484066825351426}
   mouseLook: {fileID: 2419514128968964962}
+  cameraShake: {fileID: 0}
 --- !u!114 &6264997095443108127
 MonoBehaviour:
   m_ObjectHideFlags: 0

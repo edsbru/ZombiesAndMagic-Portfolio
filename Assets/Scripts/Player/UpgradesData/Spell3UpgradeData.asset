@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97dceb94f63c56b4fa098cc90a7758f7, type: 3}
   m_Name: Spell3UpgradeData
   m_EditorClassIdentifier: 
-  upgradeInfoText: "Increases overall damage and make this spell throw PIERCING PROJECTILES\n\nWEAPON
-    DMG\t Level 1: 13 DMG \t | Level 2: 16 DMG\t    | Level 3: 20 DMG\nPIERCING ABILITY\t
-    Level 1: 2 Zombies  | Level 2: 3 Zombies | Level 3: 5 Zombies"
+  upgradeInfoText: "Increases overall damage and make this spell will now PIERCE
+    THROUGH ZOMBIES\n\nWEAPON DMG\t Level 1: 13 DMG \t | Level 2: 16 DMG\t    | Level
+    3: 20 DMG\nPIERCING ABILITY\t Level 1: 2 Zombies  | Level 2: 3 Zombies | Level
+    3: 5 Zombies"
