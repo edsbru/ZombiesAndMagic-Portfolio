@@ -159,8 +159,12 @@ PrefabInstance:
       value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 7135093358164403189, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: playerHitSound
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135093358164403189, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7135093358164403189, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState

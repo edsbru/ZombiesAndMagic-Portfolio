@@ -17,4 +17,5 @@ MonoBehaviour:
   bulletsToSpawn: 1
   shootingRadius: 0.7
   isAutomatic: 1
-  fireSound: {fileID: 8300000, guid: c64d282ae4ada774c80084978032e68c, type: 3}
+  camShakeDuration: 0.1
+  camShakeMagnitude: 0.1

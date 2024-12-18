@@ -8,6 +8,7 @@ public class HealthManager : MonoBehaviour
 {
     public int currentHealth;
     public int maxHealth = 100;
+    public AudioClip playerHitSound;
     public UnityEvent<HealthManager> OnDeathEvent;
 
     private bool isDead = false;
@@ -27,6 +28,7 @@ public class HealthManager : MonoBehaviour
         }
         if (canTakeDamage) { 
             currentHealth -= health;
+            SoundManager.instance.PlaySFX(playerHitSound,0.1f);
             StartCoroutine(WaitTimeBetweenDamage());
 
             if (currentHealth <= 0)

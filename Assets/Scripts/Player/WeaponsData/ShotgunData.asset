@@ -17,3 +17,5 @@ MonoBehaviour:
   bulletsToSpawn: 3
   shootingRadius: 0.5
   isAutomatic: 0
+  camShakeDuration: 0.1
+  camShakeMagnitude: 0.25

@@ -26,11 +26,6 @@ public class ZombieAttackHandler : MonoBehaviour
                 // Print the name of the GameObject overlapping the sphere
                 damageDealer.TryApplyDamage(collider.gameObject);
             }
-
-            if(collidersArray.Count() == 0)
-            {
-                Debug.Log("attack missed");
-            }
         }
     }
 

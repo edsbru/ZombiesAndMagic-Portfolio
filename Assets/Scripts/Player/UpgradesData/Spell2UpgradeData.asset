@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97dceb94f63c56b4fa098cc90a7758f7, type: 3}
   m_Name: Spell2UpgradeData
   m_EditorClassIdentifier: 
-  upgradeInfoText: 
+  upgradeInfoText: "Increases overall damage and gain the ability to GENERATE SMALL
+    EXPLOSIONS ON PROJECTILE IMPACT.\n\nWEAPON DMG\t Level 1: 22 DMG | Level 2: 28
+    DMG | Level 3: 35 DMG\nEXPLOSION DMG\t Level 1: 6 DMG   | Level 2: 10 DMG  |
+    Level 3: 13 DMG"

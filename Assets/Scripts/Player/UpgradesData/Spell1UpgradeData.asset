@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97dceb94f63c56b4fa098cc90a7758f7, type: 3}
   m_Name: Spell1UpgradeData
   m_EditorClassIdentifier: 
-  upgradeInfoText: "Increases overall damage and increases the damage multiplier
-    when hitting a weak point \n\nWEAPON DMG     Level 1: 30DMG | Level 2: 40DMG
-    | Level 3: 50DMG\nMULTIPLIER     \tLevel 1: x1.60 | Level 2: x1.75 | Level 3:
-    x2"
+  upgradeInfoText: "Increases overall damage and INCREASES THE DAMAGE MULTIPLIER
+    when hitting a weak point \n\nWEAPON DMG     Level 1: 30 DMG | Level 2: 40 DMG
+    | Level 3: 50 DMG\nMULTIPLIER         Level 1: x1.60      | Level 2: x1.75     
+    | Level 3: x2"

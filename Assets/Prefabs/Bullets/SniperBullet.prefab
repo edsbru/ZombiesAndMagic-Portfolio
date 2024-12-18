@@ -113,8 +113,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   bulletSpeed: 150
-  audioClip: {fileID: 8300000, guid: 8ff28da0ec981f14eb4242d2a5915ec3, type: 3}
+  shootWeaponClip: {fileID: 8300000, guid: 8ff28da0ec981f14eb4242d2a5915ec3, type: 3}
   criticalHitClip: {fileID: 8300000, guid: 2e8ed8d346feb404996e2f7a820c2963, type: 3}
+  bodyHitClip: {fileID: 8300000, guid: 6b5ae3032d88ec84ea039266367fb735, type: 3}
 --- !u!114 &2744359507072391303
 MonoBehaviour:
   m_ObjectHideFlags: 0

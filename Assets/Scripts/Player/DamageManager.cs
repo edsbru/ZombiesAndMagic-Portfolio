@@ -4,7 +4,7 @@ using UnityEngine;
 public class DamageManager : MonoBehaviour
 {
     //Ataques del player y de los zombies deberian tener este script
-    [SerializeField] private int damageAmount = 5;
+    [SerializeField] private int damageAmount;
 
     public void TryApplyDamage(GameObject gameObject)
     {

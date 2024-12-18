@@ -11,6 +11,7 @@ public class ShootingHandler : MonoBehaviour
     [SerializeField] private Transform firePivotPoint;
     public MouseLook mouseLook;
     private bool isFiring;
+    public CameraShake cameraShake;
 
     void Update()
     {
@@ -21,6 +22,7 @@ public class ShootingHandler : MonoBehaviour
                 if (Input.GetButton("Fire1"))
                 {
                     Fire();
+                    StartCoroutine(cameraShake.ShakeCamera(currentWeaponData.camShakeDuration, currentWeaponData.camShakeMagnitude));
                 }
             }
 
@@ -29,6 +31,7 @@ public class ShootingHandler : MonoBehaviour
                 if (Input.GetButtonDown("Fire1"))
                 {
                     Fire();
+                    StartCoroutine(cameraShake.ShakeCamera(currentWeaponData.camShakeDuration, currentWeaponData.camShakeMagnitude));
                 }
             }
         }

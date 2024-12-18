@@ -16,8 +16,9 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] private LayerMask weakPointLayer;
     [SerializeField] private float bulletSpeed = 10f;
 
-    [SerializeField] private AudioClip audioClip;
+    [SerializeField] private AudioClip shootWeaponClip;
     [SerializeField] private AudioClip criticalHitClip;
+    [SerializeField] private AudioClip bodyHitClip;
 
     Vector3 lastFramePosition;
 
@@ -31,7 +32,7 @@ public class BulletHandler : MonoBehaviour
         lastFramePosition = transform.position;
         transform.parent = null;
 
-        SoundManager.instance.PlaySFX(audioClip, 0.2f);
+        SoundManager.instance.PlaySFX(shootWeaponClip, 0.2f);
     }
 
     private void FixedUpdate()
@@ -58,11 +59,10 @@ public class BulletHandler : MonoBehaviour
 
         GameObject gameObjectHit = hit.collider.gameObject;
 
-        //Debug.Log("Gameobject layer: " + gameObjectHit.layer);
-
         if (gameObjectHit.layer == 8) //TODO: use enemyLayer
         {
             damageManager.TryApplyDamage(gameObjectHit);
+            SoundManager.instance.PlaySFX(bodyHitClip, 0.2f);
             Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);
             GameObject bulletHole = Instantiate(normalHitPrefab, hit.point, rotation);
             Destroy(bulletHole, 5f);
