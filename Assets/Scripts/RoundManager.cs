@@ -77,6 +77,18 @@ public class RoundManager : MonoBehaviour
 
         currentRound++;
         roundTextNumber.text = currentRound.ToString();
+        if (currentRound < 4)
+        {
+            timeBetweenSpawns = 2f;
+        }
+        else if (currentRound < 8)
+        {
+            timeBetweenSpawns = 1f;
+        }
+        else if (currentRound < 12)
+        {
+            timeBetweenSpawns = 0.5f;
+        }
 
         StartSpawningEnemies();
 

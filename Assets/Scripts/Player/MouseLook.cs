@@ -5,7 +5,7 @@ using UnityEngine;
 public class MouseLook : MonoBehaviour
 {
     public Transform playerTransform;
-    public float mouseSensitivity = 300f;
+    public float mouseSensitivity;
     private float xRot = 0f;
 
     [Header("Raycast")]
@@ -13,7 +13,7 @@ public class MouseLook : MonoBehaviour
     public LayerMask layersToRegister;
     void Start()
     {
-        mouseSensitivity = PlayerPrefs.GetFloat("Sensitivity");
+        mouseSensitivity = PlayerPrefs.GetFloat("Sensitivity", 300f);
         Cursor.lockState = CursorLockMode.Locked;
     }
 

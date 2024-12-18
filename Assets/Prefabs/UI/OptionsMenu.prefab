@@ -484,10 +484,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 874956229996725723}
   m_HandleRect: {fileID: 3587095628920467964}
   m_Direction: 0
-  m_MinValue: 0
-  m_MaxValue: 100
+  m_MinValue: 100
+  m_MaxValue: 800
   m_WholeNumbers: 0
-  m_Value: 75
+  m_Value: 300
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
