@@ -16,12 +16,17 @@ public class PlayerHealthManager : HealthManager
             vignetteEffect.intensity.value = 0f;
         }
     }
+    public override void RemoveHealth(int health)
+    {
+        base.RemoveHealth(health);
+
+        TriggerVignetteEffect();
+    }
     protected override void OnDeath()
     {
-        //Pantalla derrota con tiempo sobrevivido y botón al menu principal
     }
 
-    IEnumerator TriggerVignetteEffect()
+    private void TriggerVignetteEffect()
     {
         if (vignetteEffect != null && !isVignetteActive)
         {
@@ -30,10 +35,15 @@ public class PlayerHealthManager : HealthManager
             vignetteEffect.intensity.value = 0.35f;
             vignetteEffect.color.value = Color.red;
 
-            yield return new WaitForSeconds(0.5f);
-
-            vignetteEffect.intensity.value = 0f;
-            isVignetteActive = false;
+            StartCoroutine(ResetVignetteEffect());
         }
+    }
+
+    private IEnumerator ResetVignetteEffect()
+    {
+        yield return new WaitForSeconds(0.5f);
+        Debug.Log("Reset viñeta");
+        vignetteEffect.intensity.value = 0f;
+        isVignetteActive = false;
     }
 }

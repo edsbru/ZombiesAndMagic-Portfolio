@@ -10,7 +10,6 @@ public class HealthManager : MonoBehaviour
     public int maxHealth = 100;
     public AudioClip playerHitSound;
     public UnityEvent<HealthManager> OnDeathEvent;
-
     private bool isDead = false;
     private bool canTakeDamage = true;
     private float timeBetweenDamage = 0.25f;
@@ -18,9 +17,10 @@ public class HealthManager : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth;
+        
     }
 
-    public void RemoveHealth(int health)
+    public virtual void RemoveHealth(int health)
     {
         if(isDead)
         {
@@ -30,6 +30,7 @@ public class HealthManager : MonoBehaviour
             currentHealth -= health;
             SoundManager.instance.PlaySFX(playerHitSound,0.1f);
             StartCoroutine(WaitTimeBetweenDamage());
+            
 
             if (currentHealth <= 0)
             {
@@ -39,13 +40,6 @@ public class HealthManager : MonoBehaviour
                 OnDeath();
             }
         }
-    }
-
-    IEnumerator WaitTimeBetweenDamage()
-    {
-        canTakeDamage = false;
-        yield return new WaitForSeconds(timeBetweenDamage);
-        canTakeDamage = true;
     }
 
     protected virtual void OnDeath()
@@ -66,5 +60,12 @@ public class HealthManager : MonoBehaviour
         {
             currentHealth = maxHealth;
         }
+    }
+
+    IEnumerator WaitTimeBetweenDamage()
+    {
+        canTakeDamage = false;
+        yield return new WaitForSeconds(timeBetweenDamage);
+        canTakeDamage = true;
     }
 }
