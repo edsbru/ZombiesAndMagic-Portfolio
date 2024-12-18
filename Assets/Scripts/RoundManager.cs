@@ -46,6 +46,7 @@ public class RoundManager : MonoBehaviour
         {
             int randomSpawnPointIndex = Random.Range(0, spawnPoints.Count);
             SpawnEnemy(bossPrefab, spawnPoints[randomSpawnPointIndex]);
+            currentRoundTotalEnemies = 1;
         }
         else
         {
