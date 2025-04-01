@@ -15,7 +15,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 5229228594069258807, guid: e1558d5ec2da3174f9bffa9cde8a9019, type: 3}
   fireRate: 0.5
   bulletsToSpawn: 3
-  shootingRadius: 0.5
+  shootingRadius: 0.3
   isAutomatic: 0
   camShakeDuration: 0.1
   camShakeMagnitude: 0.19
