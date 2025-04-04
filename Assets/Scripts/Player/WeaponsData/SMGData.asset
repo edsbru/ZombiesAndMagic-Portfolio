@@ -18,4 +18,4 @@ MonoBehaviour:
   shootingRadius: 0.7
   isAutomatic: 1
   camShakeDuration: 0.1
-  camShakeMagnitude: 0.1
+  camShakeMagnitude: 0.05

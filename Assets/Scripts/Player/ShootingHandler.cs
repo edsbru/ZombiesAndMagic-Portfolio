@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 
 [DisallowMultipleComponent]
 public class ShootingHandler : MonoBehaviour
@@ -10,19 +9,43 @@ public class ShootingHandler : MonoBehaviour
     [SerializeField] private WeaponScriptableObject currentWeaponData;
     [SerializeField] private Transform firePivotPoint;
     public MouseLook mouseLook;
-    private bool isFiring;
     public CameraShake cameraShake;
+    private bool isFiring;
+    private bool isShaking;
 
     void Update()
     {
         if (CanFire())
         {
-            if (currentWeaponData.isAutomatic == true)
+            if (currentWeaponData.isAutomatic)
             {
                 if (Input.GetButton("Fire1"))
                 {
                     Fire();
-                    StartCoroutine(cameraShake.ShakeCamera(currentWeaponData.camShakeDuration, currentWeaponData.camShakeMagnitude));
+
+                    if (!isShaking)
+                    {
+                        isShaking = true;
+
+                        StartCoroutine(cameraShake.ShakeCamera(
+                            currentWeaponData.camShakeDuration,
+                            currentWeaponData.camShakeMagnitude,
+                            () =>
+                            {
+                                isShaking = false;
+
+                                if (currentWeaponData.isAutomatic && Input.GetButton("Fire1")) 
+                                {
+                                    isShaking = true;
+                                    StartCoroutine(cameraShake.ShakeCamera(
+                                        currentWeaponData.camShakeDuration,
+                                        currentWeaponData.camShakeMagnitude,
+                                        () => isShaking = false)
+                                    );
+                                }
+                            }
+                        ));
+                    }
                 }
             }
 
@@ -31,7 +54,15 @@ public class ShootingHandler : MonoBehaviour
                 if (Input.GetButtonDown("Fire1"))
                 {
                     Fire();
-                    StartCoroutine(cameraShake.ShakeCamera(currentWeaponData.camShakeDuration, currentWeaponData.camShakeMagnitude));
+                    if (!isShaking)
+                    {
+                        isShaking = true;
+                        StartCoroutine(cameraShake.ShakeCamera(
+                            currentWeaponData.camShakeDuration,
+                            currentWeaponData.camShakeMagnitude,
+                            () => isShaking = false
+                        ));
+                    }
                 }
             }
         }

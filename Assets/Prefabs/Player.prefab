@@ -461,9 +461,9 @@ MonoBehaviour:
   weapon2Data: {fileID: 11400000, guid: 07b8c0e73a917cb4ea73145bcb80d6ec, type: 2}
   weapon3Data: {fileID: 11400000, guid: c5965e24fbf26f34283864394a03d3b3, type: 2}
   devWeaponData: {fileID: 11400000, guid: e05fd0846d627124cbb63a49a1ab7f85, type: 2}
-  reticleSprite1: {fileID: 21300000, guid: 764c7bde4ab673542880281181a5d49d, type: 3}
-  reticleSprite2: {fileID: 21300000, guid: 9f04ee6b209c62945ba1bb22c94885f2, type: 3}
-  reticleSprite3: {fileID: 21300000, guid: 72390e18db6bcd740b572c209400ff09, type: 3}
+  reticleSprite1: {fileID: 21300000, guid: 203b9c5b253c7f84db70a1006a78106a, type: 3}
+  reticleSprite2: {fileID: 21300000, guid: 2c4ebeebb1a26234c9b6f929f76c1518, type: 3}
+  reticleSprite3: {fileID: 21300000, guid: 85bbc53ea58a3f341b856b9601a9eac2, type: 3}
   reticleGameObject: {fileID: 0}
   sniperGameObject: {fileID: 1663970285777863969}
   shotgunGameObject: {fileID: 7164758180461180179}
