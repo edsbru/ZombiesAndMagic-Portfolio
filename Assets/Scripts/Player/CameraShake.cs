@@ -5,7 +5,8 @@ using UnityEngine;
 
 public class CameraShake : MonoBehaviour
 {
-    public IEnumerator ShakeCamera(float duration, float magnitude, Action onComplete = null)
+    public bool isShaking {  get; private set; }
+    public IEnumerator ShakeCamera(float duration, float magnitude)
     {
         Vector3 originalPos = transform.localPosition;
 
@@ -19,10 +20,17 @@ public class CameraShake : MonoBehaviour
             transform.localPosition = new Vector3(x, y, originalPos.z);
 
             elapsed += Time.deltaTime;
-
             yield return null;
         }
+
         transform.localPosition = originalPos;
-        onComplete?.Invoke();
+        isShaking = false;
+    }
+
+    public void StartShake(float duration, float magnitude)
+    {
+        if (isShaking) return;
+        isShaking = true;
+        StartCoroutine(ShakeCamera(duration, magnitude));
     }
 }

@@ -11,7 +11,6 @@ public class ShootingHandler : MonoBehaviour
     public MouseLook mouseLook;
     public CameraShake cameraShake;
     private bool isFiring;
-    private bool isShaking;
 
     void Update()
     {
@@ -23,29 +22,9 @@ public class ShootingHandler : MonoBehaviour
                 {
                     Fire();
 
-                    if (!isShaking)
-                    {
-                        isShaking = true;
-
-                        StartCoroutine(cameraShake.ShakeCamera(
-                            currentWeaponData.camShakeDuration,
-                            currentWeaponData.camShakeMagnitude,
-                            () =>
-                            {
-                                isShaking = false;
-
-                                if (currentWeaponData.isAutomatic && Input.GetButton("Fire1")) 
-                                {
-                                    isShaking = true;
-                                    StartCoroutine(cameraShake.ShakeCamera(
-                                        currentWeaponData.camShakeDuration,
-                                        currentWeaponData.camShakeMagnitude,
-                                        () => isShaking = false)
-                                    );
-                                }
-                            }
-                        ));
-                    }
+                    cameraShake.StartShake(
+                        currentWeaponData.camShakeDuration,
+                        currentWeaponData.camShakeMagnitude);
                 }
             }
 
@@ -54,15 +33,10 @@ public class ShootingHandler : MonoBehaviour
                 if (Input.GetButtonDown("Fire1"))
                 {
                     Fire();
-                    if (!isShaking)
-                    {
-                        isShaking = true;
-                        StartCoroutine(cameraShake.ShakeCamera(
-                            currentWeaponData.camShakeDuration,
-                            currentWeaponData.camShakeMagnitude,
-                            () => isShaking = false
-                        ));
-                    }
+
+                    cameraShake.StartShake(
+                        currentWeaponData.camShakeDuration,
+                        currentWeaponData.camShakeMagnitude);
                 }
             }
         }
