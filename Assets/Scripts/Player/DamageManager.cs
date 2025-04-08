@@ -19,6 +19,10 @@ public class DamageManager : MonoBehaviour
 
     public void ApplyDamage(HealthManager healthManager)
     {
+        if(healthManager.gameObject.layer.Equals(LayerMask.NameToLayer("Player")))
+        {
+            DamageIndicatorSpawner.SpawnDamageIndicator(this.transform.position, healthManager.transform);
+        }
         healthManager.RemoveHealth(damageAmount);
     }
 }
