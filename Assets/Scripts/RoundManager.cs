@@ -16,6 +16,8 @@ public class RoundManager : MonoBehaviour
     [SerializeField] private float spawnPositionOffset = 1f;
     [SerializeField] private List<Transform> spawnPoints;
     [SerializeField] private float timeBetweenSpawns = 1f;
+    [SerializeField] private float spawnTimeReductionRatio = 0.95f;
+    [SerializeField] private float minTimeBetweenSpawns = 0.5f;
 
     [Header("Script References")]
     [SerializeField] private UpgradesMenuManager upgradesMenuManager;
@@ -78,18 +80,9 @@ public class RoundManager : MonoBehaviour
 
         currentRound++;
         roundTextNumber.text = currentRound.ToString();
-        if (currentRound < 4)
-        {
-            timeBetweenSpawns = 2f;
-        }
-        else if (currentRound < 8)
-        {
-            timeBetweenSpawns = 1f;
-        }
-        else if (currentRound < 12)
-        {
-            timeBetweenSpawns = 0.5f;
-        }
+
+        timeBetweenSpawns *= spawnTimeReductionRatio;
+        timeBetweenSpawns = Mathf.Max(timeBetweenSpawns, minTimeBetweenSpawns);
 
         StartSpawningEnemies();
 
