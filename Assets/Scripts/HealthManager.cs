@@ -17,28 +17,23 @@ public class HealthManager : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth;
-        
     }
 
-    public virtual void RemoveHealth(int health)
+    public virtual void RemoveHealth(DamageData damage)
     {
-        if(isDead)
+        if(isDead || !canTakeDamage) return;
+        
+        int damageToApply = damage.CalculateFinalDamage();
+        currentHealth -= damageToApply;
+
+        SoundManager.instance.PlaySFX(playerHitSound, 0.1f);
+        StartCoroutine(WaitTimeBetweenDamage());
+
+        if (currentHealth <= 0)
         {
-            return;
-        }
-        if (canTakeDamage) { 
-            currentHealth -= health;
-            SoundManager.instance.PlaySFX(playerHitSound,0.1f);
-            StartCoroutine(WaitTimeBetweenDamage());
-            
-
-            if (currentHealth <= 0)
-            {
-                isDead = true;
-                OnDeathEvent.Invoke(this);
-
-                OnDeath();
-            }
+            isDead = true;
+            OnDeathEvent.Invoke(this);
+            OnDeath();
         }
     }
 
@@ -49,10 +44,7 @@ public class HealthManager : MonoBehaviour
 
     public void AddHealth(int health)
     {
-        if (isDead)
-        {
-            return;
-        }
+        if (isDead) return;
 
         currentHealth += health;
 

@@ -16,10 +16,10 @@ public class PlayerHealthManager : HealthManager
             vignetteEffect.intensity.value = 0f;
         }
     }
-    public override void RemoveHealth(int health)
-    {
-        base.RemoveHealth(health);
 
+    public override void RemoveHealth(DamageData damage)
+    {
+        base.RemoveHealth(damage);
         TriggerVignetteEffect();
     }
     protected override void OnDeath()

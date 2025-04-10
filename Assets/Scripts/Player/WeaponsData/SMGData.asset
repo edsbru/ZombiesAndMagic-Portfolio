@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92ac1bb4170374448b41054bdb282095, type: 3}
   m_Name: SMGData
   m_EditorClassIdentifier: 
+  weaponType: 0
   bulletPrefab: {fileID: 5229228594069258807, guid: ade16dfffc7b3fe44b32b34beb15fadf, type: 3}
   fireRate: 0.15
   bulletsToSpawn: 1
@@ -19,3 +20,4 @@ MonoBehaviour:
   isAutomatic: 1
   camShakeDuration: 0.1
   camShakeMagnitude: 0.01
+  upgradeData: {fileID: 11400000, guid: 29ad0b0e5f9dd11489131d1bc9909c34, type: 2}

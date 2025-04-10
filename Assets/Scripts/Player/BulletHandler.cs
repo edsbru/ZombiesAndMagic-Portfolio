@@ -16,6 +16,7 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] private LayerMask weakPointLayer;
     [SerializeField] private float bulletSpeed = 10f;
 
+    [Header("Audio")]
     [SerializeField] private AudioClip shootWeaponClip;
     [SerializeField] private AudioClip criticalHitClip;
     [SerializeField] private AudioClip bodyHitClip;

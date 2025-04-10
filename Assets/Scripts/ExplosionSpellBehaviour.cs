@@ -16,7 +16,12 @@ public class ExplosionSpellBehaviour : MonoBehaviour
         Collider[] enemyCollidersInRange = Physics.OverlapSphere(transform.position, 3.5f, LayerMask.GetMask("Enemy"));
         foreach (Collider collider in enemyCollidersInRange)
         {
-            collider.gameObject.GetComponent<HealthManager>().RemoveHealth(damageAmount);
+            HealthManager healthManager = collider.gameObject.GetComponent<HealthManager>();
+            if (healthManager != null)
+            {
+                DamageData damageData = new DamageData(damageAmount, this.gameObject);
+                healthManager.RemoveHealth(damageData);
+            }
         }
     }
 }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dfef35182bf2a6499b363402826cb22, type: 3}
+  m_Name: ShotgunUpgradeSO
+  m_EditorClassIdentifier: 
+  upgradeInfoText: "Increases overall damage and gain the ability to GENERATE SMALL
+    EXPLOSIONS ON PROJECTILE IMPACT.\r\n\r\nWEAPON DMG\t Level 1: 22 DMG | Level
+    2: 28 DMG | Level 3: 35 DMG\r\nEXPLOSION DMG\t Level 1: 6 DMG   | Level 2: 10
+    DMG  | Level 3: 13 DMG"
+  baseDamageByLevel: 160000001c00000023000000
+  explosionDamageByLevel: 060000000a0000000d000000

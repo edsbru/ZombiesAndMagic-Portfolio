@@ -4,25 +4,26 @@ using UnityEngine;
 public class DamageManager : MonoBehaviour
 {
     //Ataques del player y de los zombies deberian tener este script
-    [SerializeField] private int damageAmount;
+    private DamageData damageData;
 
-    public void TryApplyDamage(GameObject gameObject)
+    public void SetDamage(DamageData data)
     {
-        HealthManager healthManager = gameObject.GetComponent<HealthManager>();
-        if (healthManager == null)
-        {
-            return;
-        }
+        damageData = data;
+    }
 
+    public void TryApplyDamage(GameObject target)
+    {
+        HealthManager healthManager = target.GetComponent<HealthManager>();
+        if (healthManager == null) return;
         ApplyDamage(healthManager);
     }
 
     public void ApplyDamage(HealthManager healthManager)
     {
-        if(healthManager.gameObject.layer.Equals(LayerMask.NameToLayer("Player")))
+        if(healthManager.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
             DamageIndicatorSpawner.SpawnDamageIndicator(this.transform.position, healthManager.transform);
         }
-        healthManager.RemoveHealth(damageAmount);
+        healthManager.RemoveHealth(damageData);
     }
 }

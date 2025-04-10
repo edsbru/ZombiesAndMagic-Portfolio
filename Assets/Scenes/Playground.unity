@@ -1076,6 +1076,8 @@ MonoBehaviour:
   - {fileID: 1836713862}
   - {fileID: 1563521676}
   timeBetweenSpawns: 3
+  spawnTimeReductionRatio: 0.95
+  minTimeBetweenSpawns: 0.5
   upgradesMenuManager: {fileID: 1932437936}
   playerHealthManager: {fileID: 1444264855}
   winScreenManager: {fileID: 1412749417}
@@ -3551,6 +3553,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 614351659}
   m_CullTransparentMesh: 1
+--- !u!1 &626709465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 626709466}
+  m_Layer: 0
+  m_Name: EmptyGameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &626709466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 626709465}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.433673, y: -13.154494, z: 14.2346525}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 8
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &630696048
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8850,7 +8883,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   masterAudioSource: {fileID: 1588997564}
   masterMixer: {fileID: 24100000, guid: aadc933758e4d8944a5a6f4a08112ff7, type: 2}
-  emptyGameObject: {fileID: 8730027373621638285, guid: 9119a5883e6d50a489b5229d656d13a3, type: 3}
+  emptyGameObject: {fileID: 626709465}
 --- !u!1001 &1611844387
 PrefabInstance:
   m_ObjectHideFlags: 0

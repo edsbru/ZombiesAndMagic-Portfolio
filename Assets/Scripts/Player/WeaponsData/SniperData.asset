@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92ac1bb4170374448b41054bdb282095, type: 3}
   m_Name: SniperData
   m_EditorClassIdentifier: 
+  weaponType: 0
   bulletPrefab: {fileID: 5229228594069258807, guid: 4722ec2dc1bef7d4ab59afae025d1377, type: 3}
   fireRate: 0.6
   bulletsToSpawn: 1
@@ -19,3 +20,4 @@ MonoBehaviour:
   isAutomatic: 0
   camShakeDuration: 0.35
   camShakeMagnitude: 0.05
+  upgradeData: {fileID: 11400000, guid: b476e89b100278d4fad0a22fe4427e69, type: 2}
