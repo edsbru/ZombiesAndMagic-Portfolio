@@ -98,6 +98,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4afd4a06320ac654a84344a87dd1c2af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  weaponData: {fileID: 11400000, guid: c5965e24fbf26f34283864394a03d3b3, type: 2}
+  upgradeLevel: 0
   hitLayerMask:
     serializedVersion: 2
     m_Bits: 951
@@ -128,7 +130,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5c1100173a02a64db8e5106a86c74b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damageAmount: 20
 --- !u!96 &2097419108090446988
 TrailRenderer:
   serializedVersion: 3

@@ -3,12 +3,16 @@ using UnityEngine;
 
 public class DamageManager : MonoBehaviour
 {
-    //Ataques del player y de los zombies deberian tener este script
     private DamageData damageData;
 
     public void SetDamage(DamageData data)
     {
         damageData = data;
+    }
+
+    public DamageData GetDamageData() 
+    { 
+        return damageData; 
     }
 
     public void TryApplyDamage(GameObject target)

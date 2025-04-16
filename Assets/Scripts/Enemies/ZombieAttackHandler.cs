@@ -16,6 +16,11 @@ public class ZombieAttackHandler : MonoBehaviour
         damageDealer = GetComponent<DamageManager>();
     }
 
+    private void Start()
+    {
+        DamageData damageData = GetComponent<DamageData>();
+    }
+
     public void Attack()
     {
         foreach (Transform attackPoint in attackPoints)
