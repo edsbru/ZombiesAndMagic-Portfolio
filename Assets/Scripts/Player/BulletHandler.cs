@@ -87,7 +87,6 @@ public class BulletHandler : MonoBehaviour
         }
         else
         {
-            //Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);
             GameObject bulletHole = Instantiate(bulletHolePrefab, hit.point, Quaternion.LookRotation(hit.normal));
             Destroy(bulletHole, 5f);
         }

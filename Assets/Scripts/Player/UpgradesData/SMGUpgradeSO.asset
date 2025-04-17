@@ -16,5 +16,5 @@ MonoBehaviour:
     THROUGH ZOMBIES\r\n\r\nWEAPON DMG\t Level 1: 13 DMG \t | Level 2: 16 DMG\t   
     | Level 3: 20 DMG\r\nPIERCING ABILITY\t Level 1: 2 Zombies  | Level 2: 3 Zombies
     | Level 3: 5 Zombies"
-  baseDamageByLevel: 0d0000001000000014000000
-  pierceCountByLevel: 020000000300000005000000
+  baseDamageByLevel: 140000000d0000000d00000010000000
+  pierceCountByLevel: 05000000000000000200000003000000

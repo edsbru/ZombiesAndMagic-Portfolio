@@ -5,10 +5,18 @@ using UnityEngine.Rendering.PostProcessing;
 
 public class PlayerHealthManager : HealthManager
 {
+    [SerializeField] private DeathScreenManager deathScreenManager;
     public PostProcessVolume postProcessVolume;
     private Vignette vignetteEffect;
     private bool isVignetteActive = false;
 
+    private void Awake()
+    {
+        if (deathScreenManager == null)
+        {
+            deathScreenManager = FindObjectOfType<DeathScreenManager>();
+        }
+    }
     private void Start()
     {
         if (postProcessVolume.profile.TryGetSettings(out vignetteEffect))
@@ -24,6 +32,7 @@ public class PlayerHealthManager : HealthManager
     }
     protected override void OnDeath()
     {
+        deathScreenManager.OpenMenu();
     }
 
     private void TriggerVignetteEffect()

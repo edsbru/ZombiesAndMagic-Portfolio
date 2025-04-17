@@ -42,7 +42,6 @@ public class WeaponsPicker : MonoBehaviour
             shotgunGameObject.SetActive(false);
             smgGameObject.SetActive(false);
             devWeaponGameObject.SetActive(false);
-
         }
         else if (Input.GetButtonDown(weapon2inputKey))
         {
@@ -52,7 +51,6 @@ public class WeaponsPicker : MonoBehaviour
             shotgunGameObject.SetActive(true);
             smgGameObject.SetActive(false);
             devWeaponGameObject.SetActive(false);
-
         }
         else if (Input.GetButtonDown(weapon3inputKey))
         {
@@ -62,9 +60,7 @@ public class WeaponsPicker : MonoBehaviour
             shotgunGameObject.SetActive(false);
             smgGameObject.SetActive(true);
             devWeaponGameObject.SetActive(false);
-
         }
-
         else if (Input.GetButtonDown(devWeaponinputKey))
         {
             shootingHandler.SetCurrentWeaponData(devWeaponData);

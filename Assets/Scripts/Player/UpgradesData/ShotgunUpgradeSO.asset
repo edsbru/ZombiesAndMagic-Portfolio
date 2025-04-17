@@ -16,5 +16,5 @@ MonoBehaviour:
     EXPLOSIONS ON PROJECTILE IMPACT.\r\n\r\nWEAPON DMG\t Level 1: 22 DMG | Level
     2: 28 DMG | Level 3: 35 DMG\r\nEXPLOSION DMG\t Level 1: 6 DMG   | Level 2: 10
     DMG  | Level 3: 13 DMG"
-  baseDamageByLevel: 160000001c00000023000000
-  explosionDamageByLevel: 060000000a0000000d000000
+  baseDamageByLevel: 2300000016000000160000001c000000
+  explosionDamageByLevel: 0d00000000000000060000000a000000

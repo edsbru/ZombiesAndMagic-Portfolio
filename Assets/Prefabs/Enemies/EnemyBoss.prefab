@@ -139,6 +139,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3145643442825268973, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: zombieBaseDamage
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 3145643442825268973, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: attackPoints.Array.size
       value: 1
       objectReference: {fileID: 0}

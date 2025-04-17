@@ -520,6 +520,7 @@ MonoBehaviour:
   OnDeathEvent:
     m_PersistentCalls:
       m_Calls: []
+  deathScreenManager: {fileID: 0}
   postProcessVolume: {fileID: 0}
 --- !u!114 &6436233121864454186
 MonoBehaviour:

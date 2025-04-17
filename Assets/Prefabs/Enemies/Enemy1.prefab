@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3145643442825268973, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
+      propertyPath: zombieBaseDamage
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7135093358164403189, guid: 2961716b081090b45ba61748b4cbe3dd, type: 3}
       propertyPath: playerHitSound
       value: 

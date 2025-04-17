@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum WeaponType { Sniper, Shotgun, SMG, Melee }
+public enum WeaponType { Sniper, Shotgun, SMG }
 
 [CreateAssetMenu(fileName = "WeaponScriptable", menuName = "ScriptableObjects/WeaponScriptableObject", order = 1)]
 public class WeaponScriptableObject : ScriptableObject

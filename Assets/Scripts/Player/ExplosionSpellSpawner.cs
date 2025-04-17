@@ -21,7 +21,6 @@ public class ExplosionSpellSpawner : MonoBehaviour
         if (_spellCooldownCounter >= 0f)
             return;
 
-        Debug.Log("Kaboom available");
         if (Input.GetKeyDown(KeyCode.G))
         {            
             Debug.DrawRay(cameraTransformReference.position, cameraTransformReference.forward * 30f, Color.red);

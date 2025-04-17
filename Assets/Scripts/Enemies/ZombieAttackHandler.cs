@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class ZombieAttackHandler : MonoBehaviour
 {
+    [SerializeField] private int zombieBaseDamage;
     [SerializeField] private float attackRadius;
     [SerializeField] private List<Transform> attackPoints;
     [SerializeField] private LayerMask playerLayerMask;
@@ -14,11 +15,13 @@ public class ZombieAttackHandler : MonoBehaviour
     private void Awake()
     {
         damageDealer = GetComponent<DamageManager>();
+        DamageData zombieDamage = new DamageData(zombieBaseDamage, this.gameObject);
+        damageDealer.SetDamage(zombieDamage);
     }
 
     private void Start()
     {
-        DamageData damageData = GetComponent<DamageData>();
+
     }
 
     public void Attack()
