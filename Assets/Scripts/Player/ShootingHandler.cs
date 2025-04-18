@@ -1,91 +1,97 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Dynamic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
 public class ShootingHandler : MonoBehaviour
 {
-    [Header("Weapon")]
-    [SerializeField] private WeaponScriptableObject currentWeaponData;
+    [Header("Weapon ScriptableObjects")]
+    [SerializeField] private WeaponScriptableObject sniperData;
+    [SerializeField] private WeaponScriptableObject shotgunData;
+    [SerializeField] private WeaponScriptableObject smgData;
+
+    [Header("References")]
     [SerializeField] private Transform firePivotPoint;
     public MouseLook mouseLook;
     public CameraShake cameraShake;
+
+    public WeaponInstance sniperInstance;
+    public WeaponInstance shotgunInstance;
+    public WeaponInstance smgInstance;
+
+    private WeaponInstance currentWeapon;
     private bool isFiring;
 
-    void Update()
+    public void InitializeWeaponInstances()
     {
-        if (CanFire())
+        sniperInstance = new WeaponInstance(sniperData);
+        shotgunInstance = new WeaponInstance(shotgunData);
+        smgInstance = new WeaponInstance(smgData);
+
+        SetCurrentWeaponData(sniperData);
+    }
+
+    private void Update()
+    {
+        if (!CanFire()) return;
+
+        if (currentWeapon.data.isAutomatic)
         {
-            if (currentWeaponData.isAutomatic)
-            {
-                if (Input.GetButton("Fire1"))
-                {
-                    Fire();
-
-                    cameraShake.StartShake(
-                        currentWeaponData.camShakeDuration,
-                        currentWeaponData.camShakeMagnitude);
-                }
-            }
-
-            else
-            {
-                if (Input.GetButtonDown("Fire1"))
-                {
-                    Fire();
-
-                    cameraShake.StartShake(
-                        currentWeaponData.camShakeDuration,
-                        currentWeaponData.camShakeMagnitude);
-                }
-            }
+            if (Input.GetButton("Fire1"))
+                Fire();
+        }
+        else
+        {
+            if (Input.GetButtonDown("Fire1"))
+                Fire();
         }
     }
 
     public void SetCurrentWeaponData(WeaponScriptableObject weaponData)
     {
-        currentWeaponData = weaponData;
+        if (weaponData == sniperData)
+            currentWeapon = sniperInstance;
+        else if (weaponData == shotgunData)
+            currentWeapon = shotgunInstance;
+        else if (weaponData == smgData)
+            currentWeapon = smgInstance;
     }
 
-    private bool CanFire()
-    {
-        return !isFiring;
-    }
+    private bool CanFire() => !isFiring;
 
     public void Fire()
     {
-        for(int i = 0; i < currentWeaponData.bulletsToSpawn; i++)
-        {
+        for (int i = 0; i < currentWeapon.data.bulletsToSpawn; i++)
             FireOneBullet();
-        }
 
+        cameraShake.StartShake(currentWeapon.data.camShakeDuration, currentWeapon.data.camShakeMagnitude);
         StartCoroutine(WaitTimeBetweenBullets());
     }
 
     private void FireOneBullet()
     {
         if (mouseLook.camRaycastHit.collider == null)
-        {
             firePivotPoint.forward = mouseLook.transform.forward;
-        }
         else
         {
-            float rad = currentWeaponData.shootingRadius;
+            float rad = currentWeapon.data.shootingRadius;
             float offsetX = Random.Range(-rad, rad);
             float offsetY = Random.Range(-rad, rad);
             Vector3 targetOffset = new Vector3(offsetX, offsetY, 0);
             firePivotPoint.LookAt(mouseLook.camRaycastHit.point + targetOffset);
         }
 
-        GameObject bullet = Instantiate(currentWeaponData.bulletPrefab, firePivotPoint.position, firePivotPoint.rotation);
-        Destroy(bullet, 10);
+        GameObject bullet = Instantiate(currentWeapon.data.bulletPrefab, firePivotPoint.position, firePivotPoint.rotation);
+        BulletHandler handler = bullet.GetComponent<BulletHandler>();
+        handler.weaponData = currentWeapon.data;
+        handler.upgradeLevel = currentWeapon.currentWeaponLevel;
+
+        Destroy(bullet, 10f);
     }
 
-    IEnumerator WaitTimeBetweenBullets()
+    private IEnumerator WaitTimeBetweenBullets()
     {
         isFiring = true;
-        yield return new WaitForSeconds(currentWeaponData.fireRate);
+        yield return new WaitForSeconds(currentWeapon.data.fireRate);
         isFiring = false;
     }
 }

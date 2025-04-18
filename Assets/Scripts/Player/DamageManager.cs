@@ -21,13 +21,20 @@ public class DamageManager : MonoBehaviour
         if (healthManager == null) return;
         ApplyDamage(healthManager);
     }
-
     public void ApplyDamage(HealthManager healthManager)
+    {
+        if (healthManager.gameObject.layer == LayerMask.NameToLayer("Player"))
+        {
+            DamageIndicatorSpawner.SpawnDamageIndicator(this.transform.position, healthManager.transform);
+        }
+        healthManager.RemoveHealth(damageData);
+    }
+    public void ApplyDamage(HealthManager healthManager, DamageData customDamage)
     {
         if(healthManager.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
             DamageIndicatorSpawner.SpawnDamageIndicator(this.transform.position, healthManager.transform);
         }
-        healthManager.RemoveHealth(damageData);
+        healthManager.RemoveHealth(customDamage);
     }
 }

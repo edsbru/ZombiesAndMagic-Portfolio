@@ -14,8 +14,14 @@ public class WeaponInstance : MonoBehaviour
 
     public void UpgradeWeapon()
     {
-        if (currentWeaponLevel < 2) 
+        if (currentWeaponLevel < 3) 
             currentWeaponLevel++;
+        Debug.Log($"[WeaponInstance] Upgraded to level {currentWeaponLevel}");
+    }
+
+    public bool IsMaxLevel()
+    {
+        return currentWeaponLevel >= 3;
     }
 
     public int GetDamage()
@@ -34,7 +40,7 @@ public class WeaponInstance : MonoBehaviour
     {
         if (data.upgradeData is SniperUpgradeSO sniper)
             return sniper.critMultiplierByLevel[currentWeaponLevel];
-        return 1f;
+        return 1.5f;
     }
 
     public int GetExplosionDamage()

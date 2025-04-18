@@ -23,9 +23,25 @@ public class ScoreManager : MonoBehaviour
         scoreNum.text = score.ToString();
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.KeypadPlus))
+        {
+            AddScore(100);
+            Debug.Log("Debug: +100 points added");
+        }
+    }
+
     public void AddScore(int scoreToAdd)
     {
         score += scoreToAdd;
+        scoreNum.text = score.ToString();
+    }
+
+    public void RemoveScore(int scoreToRemove) 
+    {
+        score -= scoreToRemove;
+        if(score < 0) score = 0;
         scoreNum.text = score.ToString();
     }
 }

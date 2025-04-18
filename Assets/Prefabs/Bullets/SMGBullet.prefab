@@ -108,13 +108,15 @@ MonoBehaviour:
   bulletHolePrefab: {fileID: 1715429173108024, guid: dc1d5ca3304bfa943859960d5d1bb9b3, type: 3}
   normalHitPrefab: {fileID: 1968586304485042, guid: bf5b80d487c02ac47a3d472b8644d1e6, type: 3}
   criticalHitPrefab: {fileID: 1742013225946848, guid: 4d5b95a1e074a344eafd07f4b2b8f97d, type: 3}
+  bulletSpeed: 70
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
   weakPointLayer:
     serializedVersion: 2
     m_Bits: 512
-  bulletSpeed: 70
+  explosionRadius: 3.5
+  explosionPrefab: {fileID: 358637981425055526, guid: 8eb503696b886e04faff8fc0f480d473, type: 3}
   shootWeaponClip: {fileID: 8300000, guid: c64d282ae4ada774c80084978032e68c, type: 3}
   criticalHitClip: {fileID: 8300000, guid: 2e8ed8d346feb404996e2f7a820c2963, type: 3}
   bodyHitClip: {fileID: 8300000, guid: 6b5ae3032d88ec84ea039266367fb735, type: 3}

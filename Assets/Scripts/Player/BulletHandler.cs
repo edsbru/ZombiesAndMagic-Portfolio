@@ -13,9 +13,13 @@ public class BulletHandler : MonoBehaviour
     [SerializeField] private GameObject bulletHolePrefab;
     [SerializeField] private GameObject normalHitPrefab;
     [SerializeField] private GameObject criticalHitPrefab;
+    [SerializeField] private float bulletSpeed = 10f;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private LayerMask weakPointLayer;
-    [SerializeField] private float bulletSpeed = 10f;
+
+    [Header("Shotgun Explosion Settings")]
+    [SerializeField] private float explosionRadius = 3.5f;
+    [SerializeField] private GameObject explosionPrefab;
 
     [Header("Audio")]
     [SerializeField] private AudioClip shootWeaponClip;
@@ -43,11 +47,25 @@ public class BulletHandler : MonoBehaviour
     private void FixedUpdate()
     {
         transform.position += transform.forward * bulletSpeed * Time.fixedDeltaTime;
-
         Vector3 bulletDirection = transform.position - lastFramePosition;
-        if (Physics.SphereCast(lastFramePosition, radius, bulletDirection, out RaycastHit hit, bulletDirection.magnitude, hitLayerMask))
+
+        var data = damageManager.GetDamageData();
+
+        if (data.zombiesToPierceCount > 0)
         {
-            OnBulletHit(hit);
+            RaycastHit[] raycastHitsArray = Physics.SphereCastAll(lastFramePosition, radius, bulletDirection.normalized, bulletDirection.magnitude, hitLayerMask);
+
+            if (raycastHitsArray.Length > 0)
+            {
+                ProcessPiercingHits(raycastHitsArray);
+            }
+        }
+        else
+        {
+            if (Physics.SphereCast(lastFramePosition, radius, bulletDirection.normalized, out RaycastHit hit, bulletDirection.magnitude, hitLayerMask))
+            {
+                OnBulletHit(hit);
+            }
         }
 
         lastFramePosition = transform.position;
@@ -69,14 +87,26 @@ public class BulletHandler : MonoBehaviour
             Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);
             GameObject bulletHole = Instantiate(normalHitPrefab, hit.point, rotation);
             Destroy(bulletHole, 5f);
+
+            TrySpawnExplosion(hit.point, gameObjectHit);
         }
-        else if (gameObjectHit.layer.Equals(9)) //TODO: use weakPointLayer
+        else if (gameObjectHit.layer == 9) //TODO: use weakPointLayer
         {
             WeakPoint weakPoint = gameObjectHit.transform.parent.GetComponent<WeakPoint>();
             if (weakPoint != null)
             {
                 DamageData critical = damageManager.GetDamageData();
                 critical.isCriticalHit = true;
+                critical.criticalMultiplier = 1.5f;
+
+                if (weaponData.upgradeData is SniperUpgradeSO sniperData)
+                {
+                    float sniperCritMultiplier = sniperData.critMultiplierByLevel[upgradeLevel];
+                    if (sniperCritMultiplier > critical.criticalMultiplier)
+                    {
+                        critical.criticalMultiplier = sniperCritMultiplier;
+                    }
+                }
                 damageManager.SetDamage(critical);
                 damageManager.ApplyDamage(weakPoint.healthManager);
             }
@@ -130,5 +160,76 @@ public class BulletHandler : MonoBehaviour
         };
 
         damageManager.SetDamage(damageData);
+    }
+
+    private void ProcessPiercingHits(RaycastHit[] hits)
+    {
+        int piercedZombies = 0;
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+        foreach (RaycastHit hit in hits)
+        {
+            GameObject hitObject = hit.collider.gameObject;
+
+            //Weak point hit
+            if (hitObject.layer == 9)
+            {
+                WeakPoint weakPoint = hit.collider.GetComponentInParent<WeakPoint>();
+                if (weakPoint != null)
+                {
+                    DamageData data = damageManager.GetDamageData();
+                    data.isCriticalHit = true;
+                    damageManager.SetDamage(data);
+                    damageManager.ApplyDamage(weakPoint.healthManager);
+                }
+            }
+            //Enemy hit
+            else if (hitObject.layer == 8)
+            {
+                damageManager.TryApplyDamage(hitObject);
+            }
+            //Count enemies pierced
+            if (hitObject.layer == 8 || hitObject.layer == 9)
+            {
+                piercedZombies++;
+
+                //Stop on max pierce count
+                if (piercedZombies > damageManager.GetDamageData().zombiesToPierceCount)
+                    break;
+            }
+        }
+        Destroy(gameObject); //Destroy bullet when reaching maxPiercing
+    }
+
+    private void TrySpawnExplosion(Vector3 pos, GameObject initialHit)
+    {
+        var damageData = damageManager.GetDamageData();
+
+        if (damageData.explosionDamage <= 0) return;
+
+        if (explosionPrefab != null)
+        {
+            GameObject explosionVFX = Instantiate(explosionPrefab, pos, Quaternion.identity);
+            Destroy(explosionVFX, 1f);
+        }
+
+        Collider[] enemiesHitArray = Physics.OverlapSphere(pos, explosionRadius, enemyLayer);
+
+        Debug.Log($"[Explosion] Attempting AoE damage at {pos}, radius {explosionRadius}, found {enemiesHitArray.Length} targets.");
+        
+        foreach (Collider col in enemiesHitArray)
+        {
+            GameObject target = col.gameObject;
+            if (target == initialHit) continue;
+
+            HealthManager healthManager = target.GetComponent<HealthManager>();
+            if (healthManager != null)
+            {
+                DamageData splash = new DamageData(damageData.explosionDamage, this.gameObject);
+                damageManager.ApplyDamage(healthManager, splash);
+                
+                Debug.Log($"[Explosion] Found: {col.gameObject.name}");
+            }
+        }
     }
 }

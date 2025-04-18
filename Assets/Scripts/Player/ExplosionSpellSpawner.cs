@@ -33,7 +33,6 @@ public class ExplosionSpellSpawner : MonoBehaviour
             {
                 Instantiate(spellPrefab, hitInfo.point, Quaternion.identity);
                 _spellCooldownCounter = spellCooldown;
-                Debug.Log("Kaboom Blocked");
             }
         }
     }
