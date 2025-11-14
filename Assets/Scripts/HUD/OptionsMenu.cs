@@ -23,6 +23,7 @@ public class OptionsMenu : MonoBehaviour
         try
         {
             FindObjectOfType<MouseLook>().mouseSensitivity = value;
+            Debug.Log(value);
         }
         catch { }
     }

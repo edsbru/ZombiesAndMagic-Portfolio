@@ -11,6 +11,7 @@ public class MouseLook : MonoBehaviour
     [Header("Raycast")]
     public RaycastHit camRaycastHit;
     public LayerMask layersToRegister;
+
     void Start()
     {
         mouseSensitivity = PlayerPrefs.GetFloat("Sensitivity", 300f);

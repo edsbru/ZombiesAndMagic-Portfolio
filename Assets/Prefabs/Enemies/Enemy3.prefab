@@ -113,7 +113,7 @@ PrefabInstance:
     - target: {fileID: 4303747896444767623, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
       propertyPath: playerHitSound
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8300000, guid: 06b592ea030803b49a7a046f19be24a8, type: 3}
     - target: {fileID: 4919173234461248786, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -171,11 +171,11 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8294109308030591135, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
-      propertyPath: attackPoints.Array.data[0]
+      propertyPath: 'attackPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 7994946826902354278}
     - target: {fileID: 8294109308030591135, guid: 77a6b6a5ec9f6754bb63a4079b77c4ab, type: 3}
-      propertyPath: attackPoints.Array.data[1]
+      propertyPath: 'attackPoints.Array.data[1]'
       value: 
       objectReference: {fileID: 7994946826902354242}
     m_RemovedComponents: []
@@ -482,7 +482,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 13700000, guid: a21249fc4024a534fb7a73b3a30363d2, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0f0759fc67b83094f897964f8ada269c, type: 2}
     m_RemovedComponents:
