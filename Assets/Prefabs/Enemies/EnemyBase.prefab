@@ -157,7 +157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentHealth: 0
   maxHealth: 100
-  playerHitSound: {fileID: 8300000, guid: 06b592ea030803b49a7a046f19be24a8, type: 3}
+  playerHitSound: {fileID: 0}
   OnDeathEvent:
     m_PersistentCalls:
       m_Calls: []
