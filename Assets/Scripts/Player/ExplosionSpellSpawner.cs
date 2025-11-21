@@ -36,4 +36,7 @@ public class ExplosionSpellSpawner : MonoBehaviour
             }
         }
     }
+
+    //Getter para utilizar en "ExplosionSpellUICooldown"
+    public float CurrentCooldown => _spellCooldownCounter;
 }
