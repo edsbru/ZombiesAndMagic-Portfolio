@@ -80,7 +80,7 @@ public class BulletHandler : MonoBehaviour
 
         GameObject gameObjectHit = hit.collider.gameObject;
 
-        if (gameObjectHit.layer == 8) //TODO: use enemyLayer
+        if (gameObjectHit.layer == LayerMask.NameToLayer("Enemy")) //TODO: use enemyLayer
         {
             damageManager.TryApplyDamage(gameObjectHit);
             SoundManager.instance.PlaySFX(bodyHitClip, 0.2f);
@@ -90,7 +90,7 @@ public class BulletHandler : MonoBehaviour
 
             TrySpawnExplosion(hit.point, gameObjectHit);
         }
-        else if (gameObjectHit.layer == 9) //TODO: use weakPointLayer
+        else if (gameObjectHit.layer == LayerMask.NameToLayer("WeakPoint")) //TODO: use weakPointLayer
         {
             WeakPoint weakPoint = gameObjectHit.transform.parent.GetComponent<WeakPoint>();
             if (weakPoint != null)
@@ -109,6 +109,30 @@ public class BulletHandler : MonoBehaviour
                 }
                 damageManager.SetDamage(critical);
                 damageManager.ApplyDamage(weakPoint.healthManager);
+            }
+            SoundManager.instance.PlaySFX(criticalHitClip, 0.2f);
+            Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);
+            GameObject bulletHole = Instantiate(criticalHitPrefab, hit.point, rotation);
+            Destroy(bulletHole, 5f);
+        }
+        else if (gameObjectHit.layer == LayerMask.NameToLayer("Ragdoll")) 
+        {
+            if (gameObjectHit.TryGetComponent(out RagdollLimb limb))
+            {
+                DamageData critical = damageManager.GetDamageData();
+                critical.isCriticalHit = true;
+                critical.criticalMultiplier = limb.damageMultiplier;
+
+                if (weaponData.upgradeData is SniperUpgradeSO sniperData)
+                {
+                    float sniperCritMultiplier = sniperData.critMultiplierByLevel[upgradeLevel];
+                    if (sniperCritMultiplier > critical.criticalMultiplier)
+                    {
+                        critical.criticalMultiplier = sniperCritMultiplier;
+                    }
+                }
+                damageManager.SetDamage(critical);
+                damageManager.ApplyDamage(limb.healthManager);
             }
             SoundManager.instance.PlaySFX(criticalHitClip, 0.2f);
             Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, hit.normal);

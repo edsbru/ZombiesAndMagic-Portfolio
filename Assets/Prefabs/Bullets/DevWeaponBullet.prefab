@@ -105,7 +105,7 @@ MonoBehaviour:
   upgradeLevel: 0
   hitLayerMask:
     serializedVersion: 2
-    m_Bits: 951
+    m_Bits: 5047
   collisionForceMultiplier: 2
   radius: 0.05
   bulletHolePrefab: {fileID: 1715429173108024, guid: dc1d5ca3304bfa943859960d5d1bb9b3, type: 3}
