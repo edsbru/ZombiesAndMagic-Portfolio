@@ -5,6 +5,8 @@ using UnityEngine.AI;
 
 public class EnemyHealthManager : HealthManager
 {
+    public int scoreOnDeath = 100;
+
     protected override void OnDeath()
     {
         GetComponent<EnemyController>().enabled = false;
@@ -24,6 +26,6 @@ public class EnemyHealthManager : HealthManager
 
         Destroy(gameObject, 10f);
 
-        ScoreManager.Instance.AddScore(100);
+        ScoreManager.Instance.AddScore(scoreOnDeath);
     }
 }

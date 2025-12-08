@@ -1080,16 +1080,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentRoundTotalEnemies: 10
   currentRoundSpawnedEnemies: 0
-  maxEnemiesPerSpawn: 3
+  maxEnemiesPerSpawn: 2
   spawnPositionOffset: 1.1
   spawnPoints:
   - {fileID: 1841877020}
   - {fileID: 522682709}
   - {fileID: 1836713862}
   - {fileID: 1563521676}
-  timeBetweenSpawns: 3
+  timeBetweenSpawns: 8
   spawnTimeReductionRatio: 0.95
-  minTimeBetweenSpawns: 0.5
+  minTimeBetweenSpawns: 1.5
   upgradesMenuManager: {fileID: 1932437936}
   playerHealthManager: {fileID: 1444264855}
   winScreenManager: {fileID: 1412749417}
@@ -6341,6 +6341,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shootingHandler: {fileID: 1444264859}
   upgradesMenu: {fileID: 1932437936}
+  mouseLookRef: {fileID: 1398383098}
 --- !u!1 &1100636501
 GameObject:
   m_ObjectHideFlags: 0
@@ -7708,6 +7709,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 7140331621018086138, guid: 82f656170dc5bd64cac6f49ad2c7121a, type: 3}
   m_PrefabInstance: {fileID: 1069240366488301012}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1398383098 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2419514128968964962, guid: 82f656170dc5bd64cac6f49ad2c7121a, type: 3}
+  m_PrefabInstance: {fileID: 1069240366488301012}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26ce146f13003e0468c6d326e394cb85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1409207638
 GameObject:
   m_ObjectHideFlags: 0
@@ -13374,6 +13386,10 @@ PrefabInstance:
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 24300002, guid: aadc933758e4d8944a5a6f4a08112ff7, type: 2}
+    - target: {fileID: 2419514128968964962, guid: 82f656170dc5bd64cac6f49ad2c7121a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3912283026704941691, guid: 82f656170dc5bd64cac6f49ad2c7121a, type: 3}
       propertyPath: m_ClearFlags
       value: 4
