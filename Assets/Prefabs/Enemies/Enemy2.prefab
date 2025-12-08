@@ -119,6 +119,10 @@ PrefabInstance:
       value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 3257071886367206972, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
+      propertyPath: scoreOnDeath
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257071886367206972, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
       propertyPath: playerHitSound
       value: 
       objectReference: {fileID: 0}

@@ -23,6 +23,9 @@ public class SoundManager : MonoBehaviour
 
     public void PlaySFX(AudioClip soundToPlay, float pitchOffset = 0f)
     {
+        if(!soundToPlay)
+            return;
+
         float soundPitch =  1f + Random.Range(-pitchOffset, pitchOffset);
 
         GameObject spawnedObject = Instantiate(emptyGameObject);
@@ -30,5 +33,7 @@ public class SoundManager : MonoBehaviour
         audioSource.outputAudioMixerGroup = masterMixer.outputAudioMixerGroup;
         audioSource.pitch = soundPitch;
         audioSource.PlayOneShot(soundToPlay);
+
+        Destroy(spawnedObject, soundToPlay.length);
     }
 }
