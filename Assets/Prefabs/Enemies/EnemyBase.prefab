@@ -100,10 +100,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.15
+  m_Radius: 0.24
   m_Height: 1.61
   m_Direction: 1
-  m_Center: {x: 0, y: 0.9, z: 0}
+  m_Center: {x: 0, y: 0.78, z: 0}
 --- !u!54 &7046150533226655374
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -161,6 +161,7 @@ MonoBehaviour:
   OnDeathEvent:
     m_PersistentCalls:
       m_Calls: []
+  scoreOnDeath: 100
 --- !u!114 &3145643442825268973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2730,8 +2731,7 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 5846028752714964230, guid: 9c77791c277c7c3449e6d5bc5c27a119, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

@@ -17,4 +17,4 @@ MonoBehaviour:
     | Level 3: 20 DMG\r\nPIERCING ABILITY\t Level 1: 2 Zombies  | Level 2: 3 Zombies
     | Level 3: 5 Zombies"
   baseDamageByLevel: 0b0000000d0000001000000014000000
-  pierceCountByLevel: 00000000020000000300000005000000
+  pierceCountByLevel: 01000000020000000300000005000000

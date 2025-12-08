@@ -17,4 +17,4 @@ MonoBehaviour:
     2: 28 DMG | Level 3: 35 DMG\r\nEXPLOSION DMG\t Level 1: 6 DMG   | Level 2: 10
     DMG  | Level 3: 13 DMG"
   baseDamageByLevel: 13000000160000001c00000023000000
-  explosionDamageByLevel: 00000000060000000a0000000d000000
+  explosionDamageByLevel: 02000000060000000a0000000d000000
