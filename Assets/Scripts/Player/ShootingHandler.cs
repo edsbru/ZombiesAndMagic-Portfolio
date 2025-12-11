@@ -8,6 +8,7 @@ public class ShootingHandler : MonoBehaviour
     [SerializeField] private WeaponScriptableObject sniperData;
     [SerializeField] private WeaponScriptableObject shotgunData;
     [SerializeField] private WeaponScriptableObject smgData;
+    [SerializeField] private WeaponScriptableObject devData;
 
     [Header("References")]
     [SerializeField] private Transform firePivotPoint;
@@ -17,6 +18,7 @@ public class ShootingHandler : MonoBehaviour
     public WeaponInstance sniperInstance;
     public WeaponInstance shotgunInstance;
     public WeaponInstance smgInstance;
+    public WeaponInstance devInstance;
 
     private WeaponInstance currentWeapon;
     private bool isFiring;
@@ -26,6 +28,7 @@ public class ShootingHandler : MonoBehaviour
         sniperInstance = new WeaponInstance(sniperData);
         shotgunInstance = new WeaponInstance(shotgunData);
         smgInstance = new WeaponInstance(smgData);
+        devInstance = new WeaponInstance(devData);
 
         SetCurrentWeaponData(sniperData);
     }
@@ -54,6 +57,8 @@ public class ShootingHandler : MonoBehaviour
             currentWeapon = shotgunInstance;
         else if (weaponData == smgData)
             currentWeapon = smgInstance;
+        else if (weaponData == devData)
+            currentWeapon = devInstance;
     }
 
     private bool CanFire() => !isFiring;

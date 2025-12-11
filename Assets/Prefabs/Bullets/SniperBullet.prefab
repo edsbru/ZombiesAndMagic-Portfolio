@@ -111,6 +111,7 @@ MonoBehaviour:
   bulletHolePrefab: {fileID: 1715429173108024, guid: dc1d5ca3304bfa943859960d5d1bb9b3, type: 3}
   normalHitPrefab: {fileID: 1968586304485042, guid: bf5b80d487c02ac47a3d472b8644d1e6, type: 3}
   criticalHitPrefab: {fileID: 1742013225946848, guid: 4d5b95a1e074a344eafd07f4b2b8f97d, type: 3}
+  criticalHitSniperPrefab: {fileID: 1742013225946848, guid: 388df21202d1d9f4d9f58c0eae0e4793, type: 3}
   bulletSpeed: 150
   enemyLayer:
     serializedVersion: 2
