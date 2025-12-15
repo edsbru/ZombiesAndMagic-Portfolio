@@ -8,13 +8,42 @@ public class OptionsMenu : MonoBehaviour
 {
     //Convendría hacer otra clase
     public Slider sensitivitySlider;
-    public Slider masterVolumeSlider;
+    public Slider musicVolumeSlider;
+    public Slider sfxVolumeSlider;
+
+    private void OnEnable()
+    {
+        if(PlayerPrefs.HasKey("Sensitivity"))
+        {
+            float sens = PlayerPrefs.GetFloat("Sensitivity");
+            sensitivitySlider.value = sens;
+            SetSensitivity(sens);
+        }
+        if(PlayerPrefs.HasKey("Music Volume"))
+        {
+            float musicVol = PlayerPrefs.GetFloat("Music Volume");
+            musicVolumeSlider.value = musicVol;
+            SetMusicVolume(musicVol);
+        }
+        if(PlayerPrefs.HasKey("SFX Volume"))
+        {
+            float sfxVol = PlayerPrefs.GetFloat("SFX Volume");
+            sfxVolumeSlider.value = sfxVol;
+            SetSFXVolume(sfxVol);
+        }
+    }
 
     //OptionsMenuValues
-    public void SetMasterVolume(float value)
+    public void SetSFXVolume(float value)
     {
-        PlayerPrefs.SetFloat("Master Volume", value);
-        SoundManager.instance.SetMasterVolume(value);
+        PlayerPrefs.SetFloat("SFX Volume", value);
+        SoundManager.instance.SetSFXVolume(value);
+    }
+
+    public void SetMusicVolume(float value)
+    {
+        PlayerPrefs.SetFloat("Music Volume", value);
+        SoundManager.instance.SetMusicVolume(value);
     }
 
     public void SetSensitivity(float value)
@@ -22,8 +51,7 @@ public class OptionsMenu : MonoBehaviour
         PlayerPrefs.SetFloat("Sensitivity", value);
         try
         {
-            FindObjectOfType<MouseLook>().mouseSensitivity = value;
-            Debug.Log(value);
+            FindFirstObjectByType<MouseLook>().mouseSensitivity = value;
         }
         catch { }
     }
