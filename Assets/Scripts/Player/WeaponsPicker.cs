@@ -27,6 +27,8 @@ public class WeaponsPicker : MonoBehaviour
 
     private ShootingHandler shootingHandler;
 
+    private int weaponIndex = 0;
+
     private void Awake()
     {
         shootingHandler = GetComponent<ShootingHandler>();
@@ -34,7 +36,34 @@ public class WeaponsPicker : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetButtonDown(weapon1inputKey))
+        if(Time.deltaTime <=0f)
+        {
+            return;
+        }
+
+        if(Input.mouseScrollDelta.magnitude != 0f)
+        {
+            weaponIndex += (int)Input.mouseScrollDelta.y;
+            if (weaponIndex < 0)
+            {
+                weaponIndex = 2;
+            }
+            else if (weaponIndex > 2)
+            {
+                weaponIndex = 0;
+            }
+        }
+        if (Input.GetButtonDown(devWeaponinputKey))
+        {
+            weaponIndex = -1;
+            shootingHandler.SetCurrentWeaponData(devWeaponData);
+            reticleGameObject.GetComponent<Image>().sprite = reticleSprite1;
+            sniperGameObject.SetActive(false);
+            shotgunGameObject.SetActive(false);
+            smgGameObject.SetActive(false);
+            devWeaponGameObject.SetActive(true);
+        }
+        else if (weaponIndex == 0)
         {
             shootingHandler.SetCurrentWeaponData(weapon1Data);
             reticleGameObject.GetComponent<Image>().sprite = reticleSprite1;
@@ -43,7 +72,7 @@ public class WeaponsPicker : MonoBehaviour
             smgGameObject.SetActive(false);
             devWeaponGameObject.SetActive(false);
         }
-        else if (Input.GetButtonDown(weapon2inputKey))
+        else if (weaponIndex == 1)
         {
             shootingHandler.SetCurrentWeaponData(weapon2Data);
             reticleGameObject.GetComponent<Image>().sprite = reticleSprite2;
@@ -52,7 +81,7 @@ public class WeaponsPicker : MonoBehaviour
             smgGameObject.SetActive(false);
             devWeaponGameObject.SetActive(false);
         }
-        else if (Input.GetButtonDown(weapon3inputKey))
+        else if (weaponIndex == 2)
         {
             shootingHandler.SetCurrentWeaponData(weapon3Data);
             reticleGameObject.GetComponent<Image>().sprite = reticleSprite3;
@@ -61,14 +90,6 @@ public class WeaponsPicker : MonoBehaviour
             smgGameObject.SetActive(true);
             devWeaponGameObject.SetActive(false);
         }
-        else if (Input.GetButtonDown(devWeaponinputKey))
-        {
-            shootingHandler.SetCurrentWeaponData(devWeaponData);
-            reticleGameObject.GetComponent<Image>().sprite = reticleSprite1;
-            sniperGameObject.SetActive(false);
-            shotgunGameObject.SetActive(false);
-            smgGameObject.SetActive(false);
-            devWeaponGameObject.SetActive(true);
-        }
+       
     }
 }

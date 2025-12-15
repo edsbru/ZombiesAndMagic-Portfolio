@@ -1,9 +1,11 @@
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public ShootingHandler shootingHandler;
     public UpgradesMenuManager upgradesMenu;
+    public MouseLook mouseLookRef;
 
     private void Start()
     {
@@ -14,5 +16,13 @@ public class GameManager : MonoBehaviour
         upgradesMenu.smgWeaponInstance = shootingHandler.smgInstance;
 
         upgradesMenu.InitWeaponButtons();
+
+        StartCoroutine(EnableCameraMovement());
+    }
+
+    IEnumerator EnableCameraMovement()
+    {
+        yield return new WaitForSeconds(0.2f);
+        mouseLookRef.enabled = true;
     }
 }

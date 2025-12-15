@@ -11,6 +11,7 @@ public class MouseLook : MonoBehaviour
     [Header("Raycast")]
     public RaycastHit camRaycastHit;
     public LayerMask layersToRegister;
+
     void Start()
     {
         mouseSensitivity = PlayerPrefs.GetFloat("Sensitivity", 300f);
@@ -26,7 +27,7 @@ public class MouseLook : MonoBehaviour
         xRot = Mathf.Clamp(xRot, -90, 90);
 
         transform.localRotation = Quaternion.Euler(xRot, 0f, 0f);
-
+        
         playerTransform.Rotate(Vector3.up * mouseX);
 
         Physics.Raycast(transform.position, transform.forward, out camRaycastHit, Mathf.Infinity, layersToRegister);

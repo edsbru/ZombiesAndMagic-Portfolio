@@ -10,6 +10,7 @@ public class UpgradesMenuManager : MenuBase
     [SerializeField] private Button closeUpgradesMenuButton;
     [SerializeField] private Button buyButton;
     [SerializeField] private TextMeshProUGUI upgradeInfoText;
+    [SerializeField] private TextMeshProUGUI currentPointsText;
     [SerializeField] private List<UpgradeScriptableObject> upgradeInfoList;
 
     [Header("Weapon Instances")]
@@ -56,6 +57,7 @@ public class UpgradesMenuManager : MenuBase
     private void UpdateUpgradeUI()
     {
         int currentPoints = ScoreManager.Instance.score;
+        currentPointsText.text = currentPoints.ToString();
 
         for (int i = 0; i < upgradeButtonsList.Count; i++)
         {

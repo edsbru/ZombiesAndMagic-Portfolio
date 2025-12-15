@@ -7,13 +7,10 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    
-
     private void Start() 
     {
         Time.timeScale = 1.0f;
     }
-
 
     //MenuButtons
     public void Play()

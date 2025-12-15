@@ -27,8 +27,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.KeypadPlus))
         {
-            AddScore(100);
-            Debug.Log("Debug: +100 points added");
+            AddScore(1000);
         }
     }
 

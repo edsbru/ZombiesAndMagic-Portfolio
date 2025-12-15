@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92ac1bb4170374448b41054bdb282095, type: 3}
   m_Name: DevWeaponData
   m_EditorClassIdentifier: 
+  weaponType: 2
   bulletPrefab: {fileID: 5229228594069258807, guid: a0f37da713d47c443bf2f459314621b5, type: 3}
   fireRate: 0.1
   bulletsToSpawn: 1
   shootingRadius: 0
   isAutomatic: 1
-  fireSound: {fileID: 8300000, guid: 30621c257036fbe439a87cf5edcfd484, type: 3}
+  camShakeDuration: 0
+  camShakeMagnitude: 0
+  upgradeData: {fileID: 11400000, guid: a911c7add36e8b54e9a71ff4031000e9, type: 2}

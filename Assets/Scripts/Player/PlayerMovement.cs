@@ -17,16 +17,25 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController characterController;
     private Vector3 velocity;
     private bool isGrounded = true;
-    private bool isSprinting = false;
     private float gravity = -9.81f;
+
+    private bool isSprinting = false;
+    private bool canSprint = true;
+    private const float sprintMovementMultiplier = 2f;
+    [SerializeField] private float maxSprintTime = 10f;
+    private float currentStamina;
+    private float staminaConsumptionMultiplier = 1f;
+    private float staminaRefillMultiplier = 1f;
+
+
     [SerializeField] private float gravityMultiplier = 1f;
     [SerializeField] private float groundCheckDistance = 0.25f;
-    private const float sprintMovementMultiplier = 2f;
 
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
         isSprinting = false;
+        currentStamina = maxSprintTime;
     }
 
     private void Update()
@@ -35,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
         HandleMovement();
         HandleJump();
         ApplyGravity();
+        RefillStamina();
     }
 
     private void CheckGround()
@@ -54,10 +64,15 @@ public class PlayerMovement : MonoBehaviour
         //Dirección a la que se mueve el personaje
         Vector3 movementVector = ((transform.right * horizontalMovement) + (transform.forward * verticalMovement)).normalized;
         //Si pulsamos Shift
-        if (isSprinting)
+        if (isSprinting && currentStamina > 0f && movementVector.magnitude > 0f && canSprint)
         {
             //multiplicamos la velocidad del personaje por sprintMovementMultiplier
             movementVector = movementVector * sprintMovementMultiplier;
+            currentStamina -= Time.deltaTime * staminaConsumptionMultiplier;
+        }
+        if (currentStamina <= 0)
+        {
+            canSprint = false;
         }
 
         //Calculamos la velocidad del personaje
@@ -85,5 +100,28 @@ public class PlayerMovement : MonoBehaviour
         }
         //Si el personaje está en el suelo lo movemos
         characterController.Move(velocity * Time.deltaTime);
+    }
+
+    private void RefillStamina()
+    {
+        if (isSprinting)
+        {
+            return;
+        }
+
+        if(currentStamina < maxSprintTime)
+        {
+            currentStamina += Time.deltaTime * staminaRefillMultiplier;
+        }
+
+        if(currentStamina >= maxSprintTime)
+        { 
+            canSprint = true; 
+        }
+    }
+
+    public float GetCurrentStamina()
+    {
+        return currentStamina;
     }
 }

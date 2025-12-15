@@ -18,6 +18,7 @@ public class RoundManager : MonoBehaviour
     [SerializeField] private float timeBetweenSpawns = 1f;
     [SerializeField] private float spawnTimeReductionRatio = 0.95f;
     [SerializeField] private float minTimeBetweenSpawns = 0.5f;
+    [SerializeField] private List<int> minRoundToSpawnPerType;
 
     [Header("Script References")]
     [SerializeField] private UpgradesMenuManager upgradesMenuManager;
@@ -126,6 +127,10 @@ public class RoundManager : MonoBehaviour
         for(int i = 0; i < maxEnemiesPerSpawn && currentRoundSpawnedEnemies < currentRoundTotalEnemies; i++)
         {
             int randomEnemyIndex = Random.Range(0, enemyPrefabs.Count);
+            while(currentRound < minRoundToSpawnPerType[randomEnemyIndex])
+            {
+                randomEnemyIndex = Random.Range(0, enemyPrefabs.Count);
+            }
             SpawnEnemy(enemyPrefabs[randomEnemyIndex], spawnPointTransform);
         }
 

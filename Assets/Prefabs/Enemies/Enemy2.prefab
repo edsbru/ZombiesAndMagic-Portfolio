@@ -111,11 +111,15 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1624804502942792656, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
-      propertyPath: attackPoints.Array.data[0]
+      propertyPath: 'attackPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3257071886367206972, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
       propertyPath: maxHealth
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257071886367206972, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
+      propertyPath: scoreOnDeath
       value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 3257071886367206972, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
@@ -179,19 +183,19 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7318369253765432100, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
-      propertyPath: attackPoints.Array.data[0]
+      propertyPath: 'attackPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 3612573200081913875}
     - target: {fileID: 7318369253765432100, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
-      propertyPath: attackPoints.Array.data[1]
+      propertyPath: 'attackPoints.Array.data[1]'
       value: 
       objectReference: {fileID: 3612573200081913919}
     - target: {fileID: 7318369253765432100, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
-      propertyPath: attackPoints.Array.data[2]
+      propertyPath: 'attackPoints.Array.data[2]'
       value: 
       objectReference: {fileID: 3612573200081913919}
     - target: {fileID: 7318369253765432100, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
-      propertyPath: attackPoints.Array.data[3]
+      propertyPath: 'attackPoints.Array.data[3]'
       value: 
       objectReference: {fileID: 3612573200081913919}
     - target: {fileID: 9212316432175623353, guid: fbd9df7e9d91f984a941e5fd4603a6b9, type: 3}
@@ -424,7 +428,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 13700002, guid: 4500ca2a97c987f458f74c7e82b8ec40, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 409c15813e51e9041a968bab08dddeaf, type: 2}
     m_RemovedComponents:

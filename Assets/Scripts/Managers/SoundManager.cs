@@ -16,19 +16,29 @@ public class SoundManager : MonoBehaviour
 
     }
 
-    public void SetMasterVolume(float volume)
+    public void SetMusicVolume(float volume)
     {
-        masterMixer.SetFloat("masterVolume", volume);
+        masterMixer.SetFloat("musicVolume", volume);
+    }
+    
+    public void SetSFXVolume(float volume)
+    {
+        masterMixer.SetFloat("sfxVolume", volume);
     }
 
     public void PlaySFX(AudioClip soundToPlay, float pitchOffset = 0f)
     {
+        if(!soundToPlay)
+            return;
+
         float soundPitch =  1f + Random.Range(-pitchOffset, pitchOffset);
 
         GameObject spawnedObject = Instantiate(emptyGameObject);
         AudioSource audioSource = spawnedObject.AddComponent<AudioSource>();
-        audioSource.outputAudioMixerGroup = masterMixer.outputAudioMixerGroup;
+        audioSource.outputAudioMixerGroup = masterMixer.FindMatchingGroups("SFX")[0];
         audioSource.pitch = soundPitch;
         audioSource.PlayOneShot(soundToPlay);
+
+        Destroy(spawnedObject, soundToPlay.length);
     }
 }
