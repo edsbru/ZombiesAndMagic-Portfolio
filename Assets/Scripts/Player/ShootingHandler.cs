@@ -35,6 +35,10 @@ public class ShootingHandler : MonoBehaviour
 
     private void Update()
     {
+        if (Time.deltaTime <= 0f)
+        {
+            return;
+        }
         if (!CanFire()) return;
 
         if (currentWeapon.data.isAutomatic)

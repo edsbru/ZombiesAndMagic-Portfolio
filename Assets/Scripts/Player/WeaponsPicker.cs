@@ -36,6 +36,11 @@ public class WeaponsPicker : MonoBehaviour
 
     void Update()
     {
+        if(Time.deltaTime <=0f)
+        {
+            return;
+        }
+
         if(Input.mouseScrollDelta.magnitude != 0f)
         {
             weaponIndex += (int)Input.mouseScrollDelta.y;
