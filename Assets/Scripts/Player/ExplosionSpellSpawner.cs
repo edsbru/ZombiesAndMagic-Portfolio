@@ -8,6 +8,8 @@ public class ExplosionSpellSpawner : MonoBehaviour
     public GameObject spellPrefab;
 
     public float spellCooldown = 5f;
+
+    public AudioClip explosionSpellClip;
     private float _spellCooldownCounter;
 
     private void Start()
@@ -32,6 +34,7 @@ public class ExplosionSpellSpawner : MonoBehaviour
                 )
             {
                 Instantiate(spellPrefab, hitInfo.point, Quaternion.identity);
+                SoundManager.instance.PlaySFX(explosionSpellClip);
                 _spellCooldownCounter = spellCooldown;
             }
         }

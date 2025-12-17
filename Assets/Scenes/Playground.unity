@@ -1652,6 +1652,34 @@ PrefabInstance:
       propertyPath: m_Colors.m_NormalColor.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3068557041968578052, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068557041968578052, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068557041968578052, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1932437936}
+    - target: {fileID: 3068557041968578052, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068557041968578052, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerBuySound
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068557041968578052, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradesMenuManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068557041968578052, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8374042812851387112, guid: 00285b526f3939542b6c4debc409a368, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1739,6 +1767,10 @@ PrefabInstance:
     - target: {fileID: 8453764688070242505, guid: 00285b526f3939542b6c4debc409a368, type: 3}
       propertyPath: m_text
       value: Buy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8453764688070242505, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4858,6 +4890,10 @@ PrefabInstance:
     - target: {fileID: 8453764688070242505, guid: 00285b526f3939542b6c4debc409a368, type: 3}
       propertyPath: m_text
       value: Blue
+      objectReference: {fileID: 0}
+    - target: {fileID: 8453764688070242505, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8535,6 +8571,10 @@ PrefabInstance:
       propertyPath: m_text
       value: Close
       objectReference: {fileID: 0}
+    - target: {fileID: 8453764688070242505, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10879,6 +10919,10 @@ PrefabInstance:
       propertyPath: m_text
       value: Green
       objectReference: {fileID: 0}
+    - target: {fileID: 8453764688070242505, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11681,6 +11725,10 @@ PrefabInstance:
       propertyPath: m_text
       value: Red
       objectReference: {fileID: 0}
+    - target: {fileID: 8453764688070242505, guid: 00285b526f3939542b6c4debc409a368, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12168,6 +12216,7 @@ MonoBehaviour:
   upgradeInfoText: {fileID: 271426716}
   currentPointsText: {fileID: 975351494}
   upgradeInfoList: []
+  buyUpgradeClip: {fileID: 8300000, guid: 0decf025749ba484c92b3e225d0ed4c8, type: 3}
   sniperWeaponInstance: {fileID: 0}
   shotgunWeaponInstance: {fileID: 0}
   smgWeaponInstance: {fileID: 0}
@@ -13926,6 +13975,10 @@ PrefabInstance:
       propertyPath: spellCooldown
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 7820594442677479295, guid: 82f656170dc5bd64cac6f49ad2c7121a, type: 3}
+      propertyPath: explosionSpellClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 282ca0c408a80fe4caa3722ab6821424, type: 3}
     - target: {fileID: 8026294563544226049, guid: 82f656170dc5bd64cac6f49ad2c7121a, type: 3}
       propertyPath: m_Resource
       value: 

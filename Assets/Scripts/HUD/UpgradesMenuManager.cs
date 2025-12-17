@@ -12,6 +12,7 @@ public class UpgradesMenuManager : MenuBase
     [SerializeField] private TextMeshProUGUI upgradeInfoText;
     [SerializeField] private TextMeshProUGUI currentPointsText;
     [SerializeField] private List<UpgradeScriptableObject> upgradeInfoList;
+    [SerializeField] private AudioClip buyUpgradeClip;
 
     [Header("Weapon Instances")]
     public WeaponInstance sniperWeaponInstance;
@@ -46,6 +47,11 @@ public class UpgradesMenuManager : MenuBase
         buyButton.onClick.RemoveAllListeners();
         buyButton.onClick.AddListener(() => TryPurchaseUpgrade(selectedUpgradeIndex));
         buyButton.interactable = false;
+    }
+
+    public void TriggerBuySound()
+    {
+        SoundManager.instance.PlaySFX(buyUpgradeClip);
     }
 
     public override void OpenMenu()
@@ -133,11 +139,6 @@ public class UpgradesMenuManager : MenuBase
         upgradeInfoText.text = "Click a button to view the upgrade details:";
         selectedUpgradeIndex = -1;
         buyButton.interactable = false;
-    }
-
-    private void ApplyUpgradeEffect(int index)
-    {
-
     }
 
     private void IncreaseUpgradePrice(int index)
