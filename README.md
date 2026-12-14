@@ -2,7 +2,7 @@
 
 <!-- TODO: one or two sentences describing the game. -->
 
-**Play it here:** TODO (itch.io link)
+https://sombra60454.itch.io/zombies-and-magic (itch.io link)
 
 <!-- TODO: add a short gameplay video or a few GIFs/screenshots. -->
 
