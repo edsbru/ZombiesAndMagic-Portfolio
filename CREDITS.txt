@@ -5,26 +5,10 @@
 Zombies and Magic uses the following third-party assets.
 Thank you to all the authors.
 
-
------------------------------------------------------
-  REQUIRED ATTRIBUTION
------------------------------------------------------
-
 MedievalSharp (font)
   Author:  Wojciech Kalinowski (wmk69)
   License: SIL Open Font License 1.1
            https://openfontlicense.org/
-
-  Note: the OFL requires keeping the copyright notice and a
-  copy of the license when distributing the font.
-  TODO: check the exact copyright line in the license file of
-  the font package you downloaded (sources show both
-  "(c) 2011 wmk69" and "(c) 2020-2024 Wojciech Kalinowski").
-
-
------------------------------------------------------
-  OPTIONAL CREDIT (attribution not required)
------------------------------------------------------
 
 Mini Arena (level models)
   Author:  Kenney - https://www.kenney.nl
@@ -60,14 +44,9 @@ Sound effects and music
   Authors: various, downloaded from Freesound with the CC0 filter
   License: CC0
 
-
 -----------------------------------------------------
   NOTES
 -----------------------------------------------------
-
-- shotgunShot.ogg has the metadata author "qubodup". Since it
-  was downloaded as CC0, no credit is needed, but you may list
-  the author as a courtesy.
 
 - Built with Unity and its packages (URP, ProBuilder,
   TextMesh Pro, etc.), under the Unity licenses.
