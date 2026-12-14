@@ -6,11 +6,6 @@
 
 <!-- TODO: add a short gameplay video or a few GIFs/screenshots. -->
 
-## What I did
-
-<!-- TODO: list the systems you built (weapons, rounds, enemies, spells, UI...).
-     If other people helped, say who did what. -->
-
 ## About this repository
 
 This is a portfolio copy of the project. It keeps the commit history, but some third-party
